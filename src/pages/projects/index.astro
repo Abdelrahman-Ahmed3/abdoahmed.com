@@ -1,0 +1,26 @@
+---
+import { getCollection } from 'astro:content';
+import ProjectList from '../../components/ProjectList.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort(
+	(a, b) => a.data.order - b.data.order || b.data.date.getTime() - a.data.date.getTime(),
+);
+---
+
+<BaseLayout
+	title="Projects — Abdelrahman Ahmed"
+	description="Software projects and technical work by Abdelrahman Ahmed."
+	canonicalPath="/projects/"
+>
+	<header class="page-header shell">
+		<nav class="parent-nav" aria-label="Parent page"><a href="/">← Home</a></nav>
+		<p class="eyebrow">Project archive</p>
+		<h1>Projects</h1>
+		<p>A compact record of selected software projects. Larger entries include a technical write-up; smaller ones remain concise.</p>
+	</header>
+
+	<section class="section shell" aria-label="Project list">
+		<ProjectList projects={projects} />
+	</section>
+</BaseLayout>

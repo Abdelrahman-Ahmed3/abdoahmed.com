@@ -1,0 +1,21 @@
+---
+import { site } from '../data/site';
+
+const onHomePage = Astro.url.pathname === '/';
+const onProjectsPage = Astro.url.pathname.startsWith('/projects');
+const sectionHref = (id: string) => `${onHomePage ? '' : '/'}#${id}`;
+---
+
+<header class="site-header">
+	<div class="shell site-header__inner">
+		<a class="site-mark" href="/" aria-label={`${site.name}, home`}>AA</a>
+		<nav aria-label="Primary navigation">
+			<ul class="nav-list">
+				<li><a href={sectionHref('work')}>Work</a></li>
+				<li><a href={sectionHref('background')}>Background</a></li>
+				<li><a href="/projects/" aria-current={onProjectsPage ? 'page' : undefined}>All projects</a></li>
+				<li><a href={sectionHref('contact')}>Contact</a></li>
+			</ul>
+		</nav>
+	</div>
+</header>

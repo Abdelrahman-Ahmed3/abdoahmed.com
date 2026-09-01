@@ -1,0 +1,31 @@
+---
+import { site } from '../data/site';
+
+interface Props {
+	label?: string;
+	className?: string;
+}
+
+const { label = 'Profile links', className } = Astro.props;
+---
+
+<ul class:list={['profile-links', className]} aria-label={label}>
+	{site.socialLinks.map((link) => (
+		<li>
+			{link.href ? (
+				<a
+					href={link.href}
+					target={link.external ? '_blank' : undefined}
+					rel={link.external ? 'me noopener noreferrer' : 'me'}
+				>
+					{link.label}{link.external && <span aria-hidden="true"> ↗</span>}
+					{link.external && <span class="sr-only"> (opens in a new tab)</span>}
+				</a>
+			) : (
+				<span class="profile-link-missing" title={`${link.label} URL not added`}>
+					{link.label}<span class="sr-only"> — URL not added</span>
+				</span>
+			)}
+		</li>
+	))}
+</ul>

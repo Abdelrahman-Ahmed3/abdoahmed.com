@@ -1,0 +1,18 @@
+---
+import { site } from '../data/site';
+import SocialIconLinks from './SocialIconLinks.astro';
+---
+
+<footer class="site-footer" id="contact">
+	<div class="shell site-footer__inner">
+		<div class="site-footer__meta">
+			<p>© {new Date().getFullYear()} {site.name}</p>
+			<p>Built with Astro. Content lives in the repository.</p>
+		</div>
+		<div class="site-footer__actions">
+			{site.email && <a href={`mailto:${site.email}`}>Email</a>}
+			<SocialIconLinks />
+			<a href="#main-content">Back to top</a>
+		</div>
+	</div>
+</footer>

@@ -1,0 +1,159 @@
+---
+import { getCollection } from 'astro:content';
+import ProfileLinks from '../components/ProfileLinks.astro';
+import ProjectList from '../components/ProjectList.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { certifications, education, site, skills, type EducationEntry } from '../data/site';
+
+const projects = (await getCollection('projects', ({ data }) => !data.draft && data.featured)).sort(
+	(a, b) => a.data.order - b.data.order,
+);
+
+const educationPeriod = (entry: EducationEntry) => {
+	const end = entry.current ? 'Present' : entry.endDate;
+	return [entry.startDate, end].filter(Boolean).join(' — ') || 'Dates not added';
+};
+---
+
+<BaseLayout>
+	<section class:list={['hero', 'shell', { 'hero--with-image': Boolean(site.heroImage) }]} aria-labelledby="intro-title">
+		<div class="hero__intro-area">
+			<h1 id="intro-title">{site.name}</h1>
+			<div class="hero__context">
+				{site.heroContext.map((paragraph) => <p class="hero__intro">{paragraph}</p>)}
+			</div>
+			{site.location && <p class="hero__location">{site.location}</p>}
+			<ProfileLinks className="hero__links" />
+		</div>
+		{site.heroImage && (
+			<figure class="hero__visual">
+				<img
+					src={site.heroImage.src}
+					alt={site.heroImage.alt}
+					width={site.heroImage.width}
+					height={site.heroImage.height}
+					loading="eager"
+					decoding="async"
+				/>
+			</figure>
+		)}
+	</section>
+
+	<section class="major-section shell" id="background" aria-label="Background">
+		<header class="major-section__label">
+			<p class="eyebrow">01 / Background</p>
+		</header>
+
+		<div class="major-section__content">
+			<section class="subsection" aria-labelledby="education-title">
+				<h2 class="subsection__heading" id="education-title">Education</h2>
+				<div class="editorial-list">
+					{education.map((entry) => (
+						<article class="editorial-row">
+							<p class="editorial-row__date">{educationPeriod(entry)}</p>
+							<div class="editorial-row__main">
+								<h3>{entry.degree ?? entry.programme ?? 'Programme not added'}</h3>
+								{entry.degree && entry.programme && <p>{entry.programme}</p>}
+								<p>
+									{entry.institutionUrl ? (
+										<a href={entry.institutionUrl} target="_blank" rel="noopener noreferrer">
+											{entry.institution}<span aria-hidden="true"> ↗</span>
+											<span class="sr-only"> (opens in a new tab)</span>
+										</a>
+									) : entry.institution}
+								</p>
+								{entry.description && <p>{entry.description}</p>}
+							</div>
+							{(entry.logo || entry.location) && (
+								<div class="editorial-row__meta">
+									{entry.logo && (
+										entry.institutionUrl ? (
+											<a
+												class="education-logo"
+												href={entry.institutionUrl}
+												target="_blank"
+												rel="noopener noreferrer"
+												aria-label={`Visit ${entry.institution} website (opens in a new tab)`}
+											>
+												<img
+													src={entry.logo.src}
+													alt={entry.logo.alt}
+													width={entry.logo.width}
+													height={entry.logo.height}
+													loading="lazy"
+													decoding="async"
+												/>
+											</a>
+										) : (
+											<img
+												class="education-logo"
+												src={entry.logo.src}
+												alt={entry.logo.alt}
+												width={entry.logo.width}
+												height={entry.logo.height}
+												loading="lazy"
+												decoding="async"
+											/>
+										)
+									)}
+									{entry.location && <p>{entry.location}</p>}
+								</div>
+							)}
+						</article>
+					))}
+				</div>
+			</section>
+
+			{certifications.length > 0 && (
+				<section class="subsection" aria-labelledby="certifications-title">
+					<h2 class="subsection__heading subsection__heading--secondary" id="certifications-title">Certifications</h2>
+					<div class="editorial-list">
+						{certifications.map((entry) => (
+							<article class="editorial-row">
+								<p class="editorial-row__date">
+									{entry.status === 'in-progress' ? 'In progress' : entry.issueDate ?? 'Date not added'}
+								</p>
+								<div class="editorial-row__main">
+									<h3>{entry.name}</h3>
+									<p>{entry.issuer}</p>
+									{entry.description && <p>{entry.description}</p>}
+								</div>
+								<div class="editorial-row__meta">
+									<p>{entry.status === 'earned' ? 'Earned' : 'In progress'}</p>
+									{entry.status === 'earned' && entry.expirationDate && <p>Expires {entry.expirationDate}</p>}
+									{entry.status === 'earned' && entry.credentialId && <p>ID {entry.credentialId}</p>}
+									{entry.status === 'earned' && entry.credentialUrl && (
+										<a href={entry.credentialUrl} target="_blank" rel="noopener noreferrer">
+											View credential<span aria-hidden="true"> ↗</span>
+											<span class="sr-only"> (opens in a new tab)</span>
+										</a>
+									)}
+								</div>
+							</article>
+						))}
+					</div>
+				</section>
+			)}
+		</div>
+	</section>
+
+	<section class="major-section shell" id="work" aria-label="Work">
+		<header class="major-section__label">
+			<p class="eyebrow">02 / Work</p>
+		</header>
+
+		<div class="major-section__content">
+			<div class="work-heading">
+				<h2 class="subsection__heading" id="work-title">Selected projects</h2>
+				<section class="work-heading__skills" id="skills" aria-labelledby="skills-title">
+					<h3 id="skills-title">Skills &amp; tools</h3>
+					<ul class="skill-list" aria-label="Skills and tools">
+						{skills.map((skill) => <li class:list={{ 'placeholder-text': skill.placeholder }}>{skill.name}</li>)}
+					</ul>
+				</section>
+			</div>
+			<ProjectList projects={projects} />
+			<p class="section-link"><a href="/projects/">View all projects <span aria-hidden="true">↗</span></a></p>
+		</div>
+	</section>
+</BaseLayout>

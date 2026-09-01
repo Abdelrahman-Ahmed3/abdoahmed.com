@@ -1,0 +1,72 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { site } from '../../data/site';
+
+export async function getStaticPaths() {
+	const projects = await getCollection('projects', ({ data }) => !data.draft && data.caseStudy);
+
+	return projects.map((project) => ({
+		params: { id: project.data.slug ?? project.id },
+		props: { project },
+	}));
+}
+
+interface Props {
+	project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+const title = `${project.data.title} — ${site.name}`;
+const projectSlug = project.data.slug ?? project.id;
+---
+
+<BaseLayout title={title} description={project.data.summary} canonicalPath={`/projects/${projectSlug}/`}>
+	<article class="project-page shell">
+		<header class="project-page__header">
+			<nav class="parent-nav" aria-label="Parent page"><a href="/projects/">← Projects</a></nav>
+			<p class="eyebrow">{project.data.category ?? 'Project'} / {project.data.date.getFullYear()}</p>
+			<h1>{project.data.title}</h1>
+			<p class="project-page__summary">{project.data.summary}</p>
+			<dl class="project-facts">
+				{project.data.status && (
+					<div>
+						<dt>Status</dt>
+						<dd>{project.data.status}</dd>
+					</div>
+				)}
+				{project.data.technologies.length > 0 && (
+					<div>
+						<dt>Technologies</dt>
+						<dd>{project.data.technologies.join(', ')}</dd>
+					</div>
+				)}
+				{(project.data.liveUrl || project.data.repositoryUrl) && (
+					<div>
+						<dt>Links</dt>
+						<dd class="project-facts__links">
+							{project.data.liveUrl && <a href={project.data.liveUrl}>Live site</a>}
+							{project.data.repositoryUrl && <a href={project.data.repositoryUrl}>Source</a>}
+						</dd>
+					</div>
+				)}
+			</dl>
+		</header>
+
+		{project.data.images.length > 0 && (
+			<div class="project-images">
+				{project.data.images.map((image) => (
+					<figure>
+						<img src={image.src} alt={image.alt} loading="lazy" />
+						{image.caption && <figcaption>{image.caption}</figcaption>}
+					</figure>
+				))}
+			</div>
+		)}
+
+		<div class="project-body prose">
+			<Content />
+		</div>
+	</article>
+</BaseLayout>
