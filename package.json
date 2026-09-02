@@ -7,13 +7,17 @@
   },
   "scripts": {
     "dev": "astro dev",
+    "editor": "node editor/server.mjs",
     "build": "astro build",
     "check": "astro check",
+    "test": "node --test --experimental-test-isolation=none editor/test/schema-and-assets.test.mjs editor/test/repositories.test.mjs editor/test/http-security.test.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "7.2.10"
+    "astro": "7.2.10",
+    "yaml": "2.9.0",
+    "zod": "4.5.4"
   },
   "allowScripts": {
     "esbuild": true

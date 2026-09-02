@@ -28,4 +28,9 @@ const { label = 'Profile links', className } = Astro.props;
 			)}
 		</li>
 	))}
+	{site.email && (
+		<li>
+			<a href={`mailto:${site.email}`}>Email<span aria-hidden="true"> ↗</span></a>
+		</li>
+	)}
 </ul>

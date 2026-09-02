@@ -1,0 +1,88 @@
+{
+  "site": {
+    "name": "Abdelrahman Ahmed",
+    "title": "Abdelrahman Ahmed — Personal Website",
+    "description": "The personal software portfolio of Abdelrahman Ahmed, a Computer & Data Science student at Alexandria University.",
+    "url": "https://abdoahmed.com",
+    "heroContext": [
+      "Computer & Data Science student at Alexandria University, interested in software, intelligent systems, and building useful technical projects."
+    ],
+    "location": "Alexandria, Egypt",
+    "heroImage": {
+      "src": "/images/profile/pfp.jpeg",
+      "alt": "test",
+      "rounded": true,
+      "cornerRadius": 24
+    },
+    "socialLinks": [
+      {
+        "label": "GitHub",
+        "href": "https://github.com/Abdelrahman-Ahmed3",
+        "external": true,
+        "icon": "github"
+      },
+      {
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/in/abdelrahman-ahmed-57b120300/",
+        "external": true,
+        "icon": "linkedin"
+      }
+    ],
+    "email": "me@abdoahmed.com"
+  },
+  "education": [
+    {
+      "institution": "Alexandria University",
+      "degree": "Intelligent Systems",
+      "programme": "Faculty of Computers & Data Science",
+      "startDate": "2025",
+      "endDate": "2029",
+      "current": true,
+      "location": "Alexandria, Egypt",
+      "institutionUrl": "https://fcds.alexu.edu.eg/index.php/en/",
+      "logo": {
+        "src": "/images/education/alexandria-university.png",
+        "alt": "Alexandria University Faculty of Computers and Data Science logo",
+        "width": 978,
+        "height": 482
+      }
+    }
+  ],
+  "certifications": [
+    {
+      "name": "Introduction To Data Science",
+      "issuer": "Cisco Networking Academy",
+      "issueDate": "26 July, 2026",
+      "credentialUrl": "https://www.credly.com/badges/502fdd80-486f-4309-956c-72847ad8311d",
+      "status": "earned"
+    },
+    {
+      "name": "Introduction To Modern AI",
+      "issuer": "Cisco Networking Academy",
+      "issueDate": "29 July, 2026",
+      "credentialUrl": "https://www.credly.com/badges/c1e2da12-3a94-419d-8a16-b3385297f510",
+      "status": "earned"
+    },
+    {
+      "name": "AWS AI Practitioner Certificate",
+      "issuer": "Manara",
+      "issueDate": "30 August, 2026",
+      "credentialUrl": "https://app.manara.tech/verify-certificate?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjZXJ0aWZpY2F0ZUlkIjo0NDI3NywiaWF0IjoxNzg4MDY1NjA5fQ.LWwrr_ZZGltfR0VPH5M7x-C8pLK7PAdroq-UC2xv5VU",
+      "status": "earned"
+    }
+  ],
+  "skills": [
+    {
+      "name": "Python"
+    },
+    {
+      "name": "Java"
+    },
+    {
+      "name": "discord.py"
+    },
+    {
+      "name": "Git"
+    }
+  ]
+}

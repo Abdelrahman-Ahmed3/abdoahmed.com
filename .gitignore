@@ -13,6 +13,12 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
+# interrupted local-editor atomic writes
+src/content/projects/.*.tmp
+src/content/projects/.*.delete
+src/data/.*.tmp
+src/data/.*.delete
+
 
 # environment variables (keep an example file safe to commit if one is added)
 .env*

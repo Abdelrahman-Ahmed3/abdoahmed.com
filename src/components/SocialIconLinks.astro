@@ -3,7 +3,7 @@ import { site } from '../data/site';
 import SocialIcon from './SocialIcon.astro';
 ---
 
-<ul class="footer-social" aria-label="Profile links">
+<ul class="footer-social" aria-label="Profile and contact links">
 	{site.socialLinks.map((link) => (
 		<li>
 			{link.href ? (
@@ -27,4 +27,11 @@ import SocialIcon from './SocialIcon.astro';
 			)}
 		</li>
 	))}
+	{site.email && (
+		<li>
+			<a href={`mailto:${site.email}`} aria-label="Email" title={`Email ${site.email}`}>
+				<SocialIcon name="email" label="Email" />
+			</a>
+		</li>
+	)}
 </ul>

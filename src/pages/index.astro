@@ -28,10 +28,12 @@ const educationPeriod = (entry: EducationEntry) => {
 		{site.heroImage && (
 			<figure class="hero__visual">
 				<img
+					class:list={{ 'image--rounded': site.heroImage.rounded }}
 					src={site.heroImage.src}
 					alt={site.heroImage.alt}
 					width={site.heroImage.width}
 					height={site.heroImage.height}
+					style={site.heroImage.rounded ? `--image-corner-radius: ${site.heroImage.cornerRadius ?? 16}px` : undefined}
 					loading="eager"
 					decoding="async"
 				/>
@@ -76,21 +78,24 @@ const educationPeriod = (entry: EducationEntry) => {
 												aria-label={`Visit ${entry.institution} website (opens in a new tab)`}
 											>
 												<img
+													class:list={{ 'image--rounded': entry.logo.rounded }}
 													src={entry.logo.src}
 													alt={entry.logo.alt}
 													width={entry.logo.width}
 													height={entry.logo.height}
+													style={entry.logo.rounded ? `--image-corner-radius: ${entry.logo.cornerRadius ?? 16}px` : undefined}
 													loading="lazy"
 													decoding="async"
 												/>
 											</a>
 										) : (
 											<img
-												class="education-logo"
+												class:list={['education-logo', { 'image--rounded': entry.logo.rounded }]}
 												src={entry.logo.src}
 												alt={entry.logo.alt}
 												width={entry.logo.width}
 												height={entry.logo.height}
+												style={entry.logo.rounded ? `--image-corner-radius: ${entry.logo.cornerRadius ?? 16}px` : undefined}
 												loading="lazy"
 												decoding="async"
 											/>

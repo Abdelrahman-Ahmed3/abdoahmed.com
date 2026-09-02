@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="editor-token" content="__EDITOR_TOKEN__" />
+		<link rel="stylesheet" href="/styles.css" />
+		<script type="module" src="/app.js"></script>
+		<title>Local portfolio editor</title>
+	</head>
+	<body>
+		<header class="app-header">
+			<div>
+				<p class="eyebrow">Local development only</p>
+				<h1>Portfolio editor</h1>
+			</div>
+			<nav aria-label="Editor sections">
+				<button class="nav-button is-active" type="button" data-view-button="projects">Projects</button>
+				<button class="nav-button" type="button" data-view-button="site">Site content</button>
+			</nav>
+		</header>
+
+		<div id="message" class="message" role="status" hidden></div>
+
+		<main>
+			<section id="projects-view" class="view project-workspace">
+				<aside class="project-sidebar">
+					<div class="section-heading">
+						<h2>Projects</h2>
+						<button id="new-project" type="button">New</button>
+					</div>
+					<div id="project-list" class="project-list" aria-live="polite"></div>
+				</aside>
+
+				<form id="project-form" class="editor-form">
+					<div class="form-heading">
+						<div>
+							<p class="eyebrow" id="project-mode">New project</p>
+							<h2 id="project-form-title">Project details</h2>
+						</div>
+						<div class="form-actions">
+							<button id="delete-project" class="danger" type="button" hidden>Delete</button>
+							<button type="submit">Save project</button>
+						</div>
+					</div>
+
+					<div class="field-grid">
+						<label>File identifier <input name="fileSlug" required pattern="[a-z0-9]+(?:-[a-z0-9]+)*" /></label>
+						<label>Optional route slug <input name="slug" pattern="[a-z0-9]+(?:-[a-z0-9]+)*" /></label>
+						<label class="span-2">Title <input name="title" required /></label>
+						<label class="span-2">Summary <textarea name="summary" rows="3" required></textarea></label>
+						<label>Date <input name="date" type="date" required /></label>
+						<label>Status <input name="status" placeholder="Complete or In progress" /></label>
+						<label>Category <input name="category" /></label>
+						<label>Order <input name="order" type="number" min="0" step="1" required /></label>
+						<label class="span-2">Technologies <textarea name="technologies" rows="4" placeholder="One per line"></textarea></label>
+						<label>Repository URL <input name="repositoryUrl" type="url" /></label>
+						<label>Live URL <input name="liveUrl" type="url" /></label>
+					</div>
+
+					<div class="check-row">
+						<label><input name="featured" type="checkbox" /> Featured</label>
+						<label><input name="caseStudy" type="checkbox" /> Dedicated case study page</label>
+						<label><input name="draft" type="checkbox" /> Draft</label>
+					</div>
+
+					<section class="repeatable-section">
+						<div class="section-heading"><h3>Project images</h3><button type="button" data-add-row="project-images">Add image</button></div>
+						<p class="help">Use safe URLs below <code>/images/projects/</code>. Image upload is intentionally deferred.</p>
+						<div id="project-images" class="repeatable-list"></div>
+					</section>
+
+					<label>Case study body (Markdown) <textarea class="code-field" name="body" rows="18"></textarea></label>
+				</form>
+			</section>
+
+			<section id="site-view" class="view" hidden>
+				<form id="site-form" class="editor-form editor-form--wide">
+					<div class="form-heading">
+						<div><p class="eyebrow">src/data/site.json</p><h2>Site content</h2></div>
+						<button type="submit">Save site content</button>
+					</div>
+
+					<div class="field-grid">
+						<label>Name <input name="site.name" required /></label>
+						<label>Site URL <input name="site.url" type="url" required /></label>
+						<label class="span-2">Page title <input name="site.title" required /></label>
+						<label class="span-2">Description <textarea name="site.description" rows="3" required></textarea></label>
+						<label class="span-2">Hero paragraphs <textarea name="site.heroContext" rows="5" required></textarea><span class="help">Separate paragraphs with a blank line; one to three paragraphs.</span></label>
+						<label>Location <input name="site.location" /></label>
+						<label>Email <input name="site.email" type="email" /></label>
+					</div>
+
+					<section class="repeatable-section">
+						<h3>Hero image</h3>
+						<p class="help">Add the image file manually to <code>public/images/profile/</code>, then enter its site URL below (for example, <code>/images/profile/photo.webp</code>). Uploading from this editor is not available yet.</p>
+						<div class="field-grid">
+							<label>Image URL <input name="hero.src" placeholder="/images/profile/photo.webp" /></label>
+							<label>Alt text <input name="hero.alt" /></label>
+							<label>Width <input name="hero.width" type="number" min="1" /></label>
+							<label>Height <input name="hero.height" type="number" min="1" /></label>
+							<label class="check-row"><input name="hero.rounded" type="checkbox" /> Round corners</label>
+							<label class="range-field">Corner radius <output data-radius-output>16px</output><input name="hero.cornerRadius" type="range" min="1" max="96" step="1" value="16" /></label>
+						</div>
+					</section>
+
+					<section class="repeatable-section">
+						<div class="section-heading"><h3>Social links</h3><button type="button" data-add-row="social-links">Add link</button></div>
+						<div id="social-links" class="repeatable-list"></div>
+					</section>
+					<section class="repeatable-section">
+						<div class="section-heading"><h3>Education</h3><button type="button" data-add-row="education">Add entry</button></div>
+						<div id="education" class="repeatable-list"></div>
+					</section>
+					<section class="repeatable-section">
+						<div class="section-heading"><h3>Certifications</h3><button type="button" data-add-row="certifications">Add certification</button></div>
+						<div id="certifications" class="repeatable-list"></div>
+					</section>
+					<section class="repeatable-section">
+						<div class="section-heading"><h3>Skills &amp; tools</h3><button type="button" data-add-row="skills">Add skill</button></div>
+						<div id="skills" class="repeatable-list"></div>
+					</section>
+				</form>
+			</section>
+		</main>
+	</body>
+</html>

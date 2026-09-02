@@ -1,0 +1,84 @@
+:root {
+	font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+	color: #17201b;
+	background: #f4f5f1;
+	font-synthesis: none;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+button, input, textarea, select { font: inherit; }
+button { cursor: pointer; }
+
+.app-header {
+	display: flex;
+	align-items: end;
+	justify-content: space-between;
+	gap: 2rem;
+	padding: 1.4rem clamp(1rem, 4vw, 3rem);
+	background: #17201b;
+	color: white;
+}
+
+h1, h2, h3, p { margin-top: 0; }
+h1 { margin-bottom: 0; font-size: clamp(1.6rem, 4vw, 2.4rem); }
+.eyebrow { margin-bottom: .35rem; color: #789989; font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+nav { display: flex; gap: .5rem; }
+
+button {
+	border: 1px solid #829087;
+	border-radius: .35rem;
+	padding: .55rem .8rem;
+	background: white;
+	color: #17201b;
+}
+button:hover { border-color: #17201b; }
+.nav-button { background: transparent; color: #dce5df; }
+.nav-button.is-active { background: white; color: #17201b; }
+.danger { color: #9a2018; border-color: #d7a9a5; }
+
+.message { margin: 1rem clamp(1rem, 4vw, 3rem) 0; padding: .8rem 1rem; border: 1px solid #9db5a7; background: #eff8f2; white-space: pre-wrap; }
+.message.is-error { border-color: #d7a9a5; background: #fff1f0; color: #7c1710; }
+
+main { padding: 1.5rem clamp(1rem, 4vw, 3rem) 4rem; }
+.project-workspace { display: grid; grid-template-columns: minmax(14rem, 22rem) minmax(0, 1fr); gap: 1.5rem; }
+.project-sidebar, .editor-form { background: white; border: 1px solid #d9ddd9; border-radius: .45rem; }
+.project-sidebar { padding: 1rem; align-self: start; position: sticky; top: 1rem; }
+.section-heading, .form-heading, .form-actions, .check-row { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+.section-heading h2, .section-heading h3 { margin-bottom: 0; }
+.project-list { display: grid; gap: .4rem; margin-top: 1rem; }
+.project-list button { width: 100%; text-align: left; background: #f7f8f5; }
+.project-list button.is-active { border-color: #385c49; background: #e8f1eb; }
+.project-list small { display: block; color: #637068; margin-top: .2rem; }
+
+.editor-form { padding: clamp(1rem, 3vw, 2rem); display: grid; gap: 1.5rem; }
+.editor-form--wide { max-width: 72rem; margin: 0 auto; }
+.field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.span-2 { grid-column: 1 / -1; }
+label { display: grid; gap: .4rem; color: #364239; font-size: .9rem; font-weight: 650; }
+input, textarea, select { width: 100%; border: 1px solid #aab3ad; border-radius: .3rem; padding: .65rem .7rem; color: #17201b; background: white; }
+textarea { resize: vertical; }
+input:focus, textarea:focus, select:focus { outline: 2px solid #6a9a7e; outline-offset: 1px; }
+.check-row { justify-content: flex-start; flex-wrap: wrap; }
+.check-row label, .row-check { display: flex; align-items: center; }
+.check-row input, .row-check input { width: auto; }
+.range-field { grid-template-columns: 1fr auto; align-items: center; }
+.range-field input { grid-column: 1 / -1; padding: 0; }
+.range-field output { color: #68736c; font-variant-numeric: tabular-nums; }
+.help { color: #68736c; font-size: .82rem; font-weight: 400; }
+.code-field { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; line-height: 1.5; }
+
+.repeatable-section { border-top: 1px solid #e0e3df; padding-top: 1.25rem; }
+.repeatable-list { display: grid; gap: .8rem; margin-top: .8rem; }
+.repeatable-row { border: 1px solid #d9ddd9; border-radius: .35rem; padding: 1rem; background: #fafbf9; }
+.repeatable-row__fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+.repeatable-row__actions { display: flex; justify-content: flex-end; margin-top: .8rem; }
+
+@media (max-width: 760px) {
+	.app-header, .form-heading { align-items: stretch; flex-direction: column; }
+	.project-workspace { grid-template-columns: 1fr; }
+	.project-sidebar { position: static; }
+	.field-grid, .repeatable-row__fields { grid-template-columns: 1fr; }
+	.span-2 { grid-column: auto; }
+}

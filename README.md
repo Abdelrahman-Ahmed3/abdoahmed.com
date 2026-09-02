@@ -28,6 +28,7 @@ Useful checks:
 
 ```sh
 npm run check
+npm test
 npm run build
 npm run preview
 ```
@@ -37,11 +38,13 @@ npm run preview
 Routine content is stored in two places:
 
 - `src/content/projects/` — one Markdown file per project
-- `src/data/site.ts` — hero context, optional hero image, education, certifications, skills, contact details, and social links
+- `src/data/site.json` — hero context, optional hero image, education, certifications, skills, contact details, and social links
 
-Profile links use the single `socialLinks` array in `src/data/site.ts`. Add, remove, or reorder one object to change both the hero links and footer links. Use `href: null` while a profile URL is not yet available; replace it with the real URL to make the link active. The optional `icon` key selects one of the small local footer icons (`github`, `linkedin`, or `fiverr`); an unsupported or omitted icon falls back to the text label.
+`src/data/site.ts` is intentionally only a validated, typed adapter around the JSON data. User-editable values belong in JSON so manual edits and editor writes never require TypeScript source rewriting. Shared schemas are defined by `src/data/content-schema-definitions.mjs` and instantiated for Astro and the local editor.
 
-The homepage content is also edited in `src/data/site.ts`:
+Profile links use the single `socialLinks` array in `src/data/site.json`. Add, remove, or reorder one object to change both the hero links and footer links. Use `href: null` while a profile URL is not yet available; replace it with the real URL to make the link active. The optional `icon` key selects one of the small local footer icons (`github`, `linkedin`, or `fiverr`); an unsupported or omitted icon falls back to the text label.
+
+The homepage content is also edited in `src/data/site.json`:
 
 - `site.heroContext` accepts one to three concise paragraphs.
 - `site.heroImage` is `null` by default. Set its `src`, `alt`, and optional dimensions when a meaningful image is available.
@@ -91,4 +94,56 @@ Publishing remains Git-based: edit locally, commit, push, and let Cloudflare Pag
 
 ## Local editor
 
-The local-only content editor is intentionally not included in the first implementation. It will be added only after the content fields and editing workflow are stable. It must write the repository's Markdown/data files and must never be part of the production build.
+The repository includes a deliberately separate local content-management utility. Start it with:
+
+```sh
+npm run editor
+```
+
+It prints and serves its URL at `http://127.0.0.1:4322`. Set `PORTFOLIO_EDITOR_PORT` to another unprivileged port if necessary. The editor provides straightforward forms for project Markdown and structured site content. It does not commit or publish changes; inspect the resulting Git diff, commit it, and push normally.
+
+The editor exposes only portfolio concepts:
+
+- list, read, create, update, and delete projects;
+- read and update the supported structured site content;
+- fixed project/profile asset destination conventions for a later upload feature.
+
+There is no generic filesystem endpoint. Project identifiers are strict slugs, route slugs must be unique, and browser requests never provide repository paths. Existing project filenames are not renamed by update operations. All content is validated before a temporary file is written, the temporary file is validated again, and replacement happens with a same-directory atomic rename. Deletes also rename to a same-directory tombstone before removal.
+
+### Local security boundary
+
+The editor is a localhost utility, not an authentication system. Each run:
+
+- listens only on `127.0.0.1`, never `0.0.0.0`;
+- runs only as the foreground `npm run editor` process and creates no service, tunnel, or LAN listener;
+- serves the UI and API from one origin;
+- accepts only the exact `127.0.0.1:<port>` Host header;
+- requires the exact local Origin, `application/json`, and a random per-run token for every mutation;
+- sends no permissive CORS headers and applies a restrictive Content Security Policy;
+- rejects encoded traversal, absolute/drive/UNC-style identifiers, and symlink or junction escapes;
+- applies conservative URL, header, request-time, and 1 MB JSON body limits;
+- operates only on `src/content/projects`, `src/data/site.json`, and explicit managed-image destinations.
+
+The per-run token is embedded only in the same-origin editor page. No username, password, OAuth, JWT, or production secret is involved.
+
+The editor has no shell or arbitrary-command facility, does not invoke Git, has no GitHub or Cloudflare token, and cannot commit, push, deploy, or publish. Its maximum write authority is replacing or deleting validated project Markdown files and replacing the validated site JSON file. Image upload remains deferred; the current helper only defines safe future destination conventions and is not exposed through HTTP.
+
+### Assets
+
+Store portfolio images in purpose-specific directories:
+
+- `public/images/projects/` for project screenshots;
+- `public/images/profile/` for a hero/profile image;
+- `public/images/education/` for institution images already used by site content.
+
+Content stores safe site-relative URLs such as `/images/projects/example.webp`, never filesystem paths. The current editor lets you reference already-added images but intentionally does not include upload UI. The backend asset helper reserves only the project and profile destinations, rejects traversal/unknown destination kinds, and refuses unsafe filenames or accidental overwrite when uploads are added later.
+
+### Production isolation
+
+The entire local server and UI live under `editor/`, outside both Astro's `src/pages` routes and the copied `public` directory. Nothing imports editor code into the Astro application. Therefore `npm run build` remains a static build, produces no `/admin`, write API, token, database dependency, or Node runtime requirement on Cloudflare. Publishing remains:
+
+```text
+local edit -> review Git diff -> commit -> push to GitHub -> Cloudflare static build
+```
+
+Run `npm test` for focused repository/security tests and `npm run check && npm run build` before publishing.
