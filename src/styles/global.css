@@ -1,10 +1,13 @@
 :root {
-	--color-background: #f3f0e9;
+	--color-background: #f3f3f3;
 	--color-surface: #ebe7dd;
 	--color-text: #20211d;
 	--color-muted: #62645d;
 	--color-border: #c9c6bc;
 	--color-accent: #9d432f;
+	--color-card: #f5f5f5;
+	--color-accent-wash: color-mix(in srgb, var(--color-accent) 4%, var(--color-card));
+	--ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 	--font-body: "Aptos", "Segoe UI", Helvetica, Arial, sans-serif;
 	--font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
 	--step--1: clamp(0.84rem, 0.81rem + 0.12vw, 0.94rem);
@@ -24,13 +27,14 @@
 	--shell: 100rem;
 	--measure: 42rem;
 	--radius: 0.2rem;
+	--radius-card: 1rem;
 	--radius-pill: 999px;
 	--major-label-width: clamp(9rem, 12vw, 12rem);
 	--major-column-gap: clamp(2rem, 3.5vw, 4.5rem);
 	--section-space: clamp(2.5rem, 3.5vw, 3.75rem);
 	--subsection-space: clamp(2rem, 3vw, 3rem);
 	--heading-gap: clamp(1.25rem, 2vw, 1.75rem);
-	--row-space: clamp(1rem, 1.4vw, 1.5rem);
+	--row-space: clamp(1.25rem, 2.2vw, 1.75rem);
 }
 
 *,
@@ -59,7 +63,7 @@ body {
 	-webkit-font-smoothing: antialiased;
 }
 
-body::selection {
+::selection {
 	background: color-mix(in srgb, var(--color-accent) 24%, transparent);
 }
 
@@ -144,7 +148,7 @@ ul {
 #background,
 #work,
 #contact {
-	scroll-margin-top: 5.5rem;
+	scroll-margin-top: calc(var(--header-height, 4rem) + 1.5rem);
 }
 
 .site-mark {
@@ -162,6 +166,7 @@ ul {
 .nav-list a {
 	color: var(--color-muted);
 	text-decoration-color: transparent;
+	transition: color 180ms ease, text-decoration-color 180ms ease;
 }
 
 .nav-list a:hover {
@@ -169,9 +174,10 @@ ul {
 	text-decoration-color: var(--color-accent);
 }
 
-.nav-list a[aria-current="page"] {
-	color: var(--color-text);
-	text-decoration-color: var(--color-border);
+.nav-list a[aria-current] {
+	color: var(--color-accent);
+	text-decoration-color: var(--color-accent);
+	text-decoration-thickness: 2px;
 }
 
 .hero {
@@ -335,6 +341,16 @@ ul {
 	font-size: var(--step-1);
 }
 
+.heading-accent::after {
+	display: block;
+	width: 2.25rem;
+	height: 3px;
+	margin-top: 0.65rem;
+	border-radius: var(--radius-pill);
+	background: var(--color-accent);
+	content: "";
+}
+
 .work-heading {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) auto;
@@ -367,8 +383,6 @@ ul {
 
 .subsection + .subsection {
 	margin-top: var(--subsection-space);
-	padding-top: var(--subsection-space);
-	border-top: 1px solid var(--color-border);
 }
 
 .rough-underline {
@@ -387,8 +401,115 @@ ul {
 	transform-origin: left;
 }
 
-.project-list {
-	border-bottom: 1px solid var(--color-border);
+.project-list,
+.editorial-list {
+	display: grid;
+	gap: var(--space-3);
+}
+
+.project-row,
+.editorial-row {
+	padding: var(--row-space);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-card);
+	background-color: var(--color-card);
+}
+
+.project-row > *,
+.editorial-row > * {
+	min-width: 0;
+}
+
+/* Stretch the primary native link across the row, preserving secondary links. */
+.interactive-row {
+	position: relative;
+	isolation: isolate;
+	transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.interactive-row h3,
+.row-link {
+	transition: color 180ms ease;
+}
+
+.interactive-row .row-link {
+	text-decoration-color: transparent;
+}
+
+.row-link::after {
+	position: absolute;
+	z-index: 1;
+	inset: 0;
+	border-radius: var(--radius-card);
+	content: "";
+}
+
+.interactive-row a:not(.row-link) {
+	position: relative;
+	z-index: 2;
+}
+
+.accent-arrow {
+	color: var(--color-accent);
+}
+
+.row-link__arrow {
+	display: inline-block;
+	margin-inline-start: 0.45em;
+	font-family: var(--font-body);
+	font-size: 0.85em;
+	font-weight: 400;
+	transition: transform 180ms var(--ease-out);
+}
+
+.interactive-row:focus-within {
+	background-color: var(--color-accent-wash);
+	border-color: var(--color-accent);
+}
+
+.interactive-row:focus-within h3,
+.interactive-row:focus-within .row-link {
+	color: var(--color-accent);
+}
+
+.row-link:focus-visible {
+	outline: none;
+}
+
+.row-link:focus-visible::after {
+	outline: 2px solid var(--color-accent);
+	outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.interactive-row:hover {
+		background-color: var(--color-accent-wash);
+		border-color: var(--color-accent);
+	}
+
+	.interactive-row:hover h3,
+	.interactive-row:hover .row-link {
+		color: var(--color-accent);
+	}
+
+	.interactive-row:hover .row-link__arrow {
+		transform: translateX(2px);
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	/* Only added after the reveal observer has initialized successfully. */
+	.reveal-pending:not(:focus-within) {
+		opacity: 0;
+		transform: translateY(16px);
+	}
+}
+
+@media print {
+	.reveal-pending {
+		opacity: 1 !important;
+		transform: none !important;
+	}
 }
 
 .project-row {
@@ -396,8 +517,6 @@ ul {
 	grid-template-columns: 2.5rem minmax(22rem, 1.65fr) minmax(11rem, 0.72fr) minmax(7rem, 0.38fr);
 	gap: clamp(1.5rem, 2.5vw, 3rem);
 	align-items: start;
-	padding-block: var(--row-space);
-	border-top: 1px solid var(--color-border);
 }
 
 .project-row__number,
@@ -405,6 +524,12 @@ ul {
 .project-row__technologies {
 	color: var(--color-muted);
 	font-size: var(--step--1);
+}
+
+.project-row__number,
+.section-number {
+	color: var(--color-accent);
+	font-variant-numeric: tabular-nums;
 }
 
 .project-row__main h3 {
@@ -512,17 +637,11 @@ ul {
 	list-style: disc;
 }
 
-.editorial-list {
-	border-bottom: 1px solid var(--color-border);
-}
-
 .editorial-row {
 	display: grid;
 	grid-template-columns: minmax(8.5rem, 0.32fr) minmax(18rem, 1fr) minmax(9rem, 0.34fr);
 	gap: clamp(1.5rem, 2.5vw, 3rem);
 	align-items: start;
-	padding-block: var(--row-space);
-	border-top: 1px solid var(--color-border);
 }
 
 .editorial-row h3 {
@@ -596,6 +715,18 @@ a.education-logo:hover {
 	font-size: var(--step--1);
 	line-height: 1.25;
 	white-space: nowrap;
+	cursor: default;
+	transition: transform 180ms var(--ease-out), border-color 180ms ease,
+		background-color 180ms ease, color 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.skill-list li:not(.placeholder-text):hover {
+		transform: translateY(-3px);
+		border-color: var(--color-accent);
+		background-color: var(--color-accent-wash);
+		color: var(--color-accent);
+	}
 }
 
 .placeholder-text {
@@ -965,7 +1096,14 @@ a.education-logo:hover {
 	*::after {
 		scroll-behavior: auto !important;
 		transition-duration: 0.01ms !important;
+		transition-delay: 0ms !important;
 		animation-duration: 0.01ms !important;
+		animation-delay: 0ms !important;
 		animation-iteration-count: 1 !important;
+	}
+
+	.row-link__arrow,
+	.skill-list li {
+		transform: none !important;
 	}
 }

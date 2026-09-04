@@ -13,10 +13,10 @@ const projects = (await getCollection('projects', ({ data }) => !data.draft)).so
 	description="Software projects and technical work by Abdelrahman Ahmed."
 	canonicalPath="/projects/"
 >
-	<header class="page-header shell">
-		<nav class="parent-nav" aria-label="Parent page"><a href="/">← Home</a></nav>
+	<header class="page-header shell" data-reveal>
+		<nav class="parent-nav" aria-label="Parent page"><a href="/"><span class="accent-arrow" aria-hidden="true">←</span> Home</a></nav>
 		<p class="eyebrow">Project archive</p>
-		<h1>Projects</h1>
+		<h1 class="heading-accent">Projects</h1>
 		<p>A compact record of selected software projects. Larger entries include a technical write-up; smaller ones remain concise.</p>
 	</header>
 

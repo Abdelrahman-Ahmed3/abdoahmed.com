@@ -10,7 +10,7 @@
     "editor": "node editor/server.mjs",
     "build": "astro build",
     "check": "astro check",
-    "test": "node --test --experimental-test-isolation=none editor/test/schema-and-assets.test.mjs editor/test/repositories.test.mjs editor/test/http-security.test.mjs",
+    "test": "node --test --experimental-test-isolation=none editor/test/schema-and-assets.test.mjs editor/test/repositories.test.mjs editor/test/http-security.test.mjs test/interactions.test.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },

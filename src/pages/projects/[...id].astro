@@ -24,8 +24,8 @@ const projectSlug = project.data.slug ?? project.id;
 
 <BaseLayout title={title} description={project.data.summary} canonicalPath={`/projects/${projectSlug}/`}>
 	<article class="project-page shell">
-		<header class="project-page__header">
-			<nav class="parent-nav" aria-label="Parent page"><a href="/projects/">← Projects</a></nav>
+		<header class="project-page__header" data-reveal>
+			<nav class="parent-nav" aria-label="Parent page"><a href="/projects/"><span class="accent-arrow" aria-hidden="true">←</span> Projects</a></nav>
 			<p class="eyebrow">{project.data.category ?? 'Project'} / {project.data.date.getFullYear()}</p>
 			<h1>{project.data.title}</h1>
 			<p class="project-page__summary">{project.data.summary}</p>

@@ -1,0 +1,13 @@
+---
+interface Props {
+	href: string;
+	external?: boolean;
+}
+
+const { href, external = false } = Astro.props;
+---
+
+<a class="row-link" href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>
+	<slot /><span class="row-link__arrow accent-arrow" aria-hidden="true">{external ? '↗' : '→'}</span>
+	{external && <span class="sr-only"> (opens in a new tab)</span>}
+</a>

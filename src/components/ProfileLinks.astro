@@ -18,7 +18,7 @@ const { label = 'Profile links', className } = Astro.props;
 					target={link.external ? '_blank' : undefined}
 					rel={link.external ? 'me noopener noreferrer' : 'me'}
 				>
-					{link.label}{link.external && <span aria-hidden="true"> ↗</span>}
+					{link.label}{link.external && <span class="accent-arrow" aria-hidden="true"> ↗</span>}
 					{link.external && <span class="sr-only"> (opens in a new tab)</span>}
 				</a>
 			) : (
@@ -30,7 +30,7 @@ const { label = 'Profile links', className } = Astro.props;
 	))}
 	{site.email && (
 		<li>
-			<a href={`mailto:${site.email}`}>Email<span aria-hidden="true"> ↗</span></a>
+			<a href={`mailto:${site.email}`}>Email<span class="accent-arrow" aria-hidden="true"> ↗</span></a>
 		</li>
 	)}
 </ul>

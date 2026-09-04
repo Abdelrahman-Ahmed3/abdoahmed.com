@@ -11,10 +11,10 @@ const sectionHref = (id: string) => `${onHomePage ? '' : '/'}#${id}`;
 		<a class="site-mark" href="/" aria-label={`${site.name}, home`}>AA</a>
 		<nav aria-label="Primary navigation">
 			<ul class="nav-list">
-				<li><a href={sectionHref('work')}>Work</a></li>
-				<li><a href={sectionHref('background')}>Background</a></li>
+				<li><a href={sectionHref('background')} data-section-link={onHomePage ? 'background' : undefined}>Background</a></li>
+				<li><a href={sectionHref('work')} data-section-link={onHomePage ? 'work' : undefined}>Work</a></li>
 				<li><a href="/projects/" aria-current={onProjectsPage ? 'page' : undefined}>All projects</a></li>
-				<li><a href={sectionHref('contact')}>Contact</a></li>
+				<li><a href={sectionHref('contact')} data-section-link={onHomePage ? 'contact' : undefined}>Contact</a></li>
 			</ul>
 		</nav>
 	</div>

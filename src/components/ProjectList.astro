@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import RowLink from './RowLink.astro';
 
 interface Props {
 	projects: CollectionEntry<'projects'>[];
@@ -7,16 +8,18 @@ interface Props {
 
 const { projects } = Astro.props;
 const projectHref = (project: CollectionEntry<'projects'>) => `/projects/${project.data.slug ?? project.id}/`;
+const primaryHref = (project: CollectionEntry<'projects'>) =>
+	project.data.caseStudy ? projectHref(project) : project.data.liveUrl ?? project.data.repositoryUrl;
 ---
 
 <div class="project-list">
 	{projects.map((project, index) => (
-		<article class="project-row">
+		<article class:list={['project-row', { 'interactive-row': Boolean(primaryHref(project)) }]} data-reveal data-reveal-order={index % 4}>
 			<p class="project-row__number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</p>
 			<div class="project-row__main">
 				<h3>
-					{project.data.caseStudy ? (
-						<a href={projectHref(project)}>{project.data.title}</a>
+					{primaryHref(project) ? (
+						<RowLink href={primaryHref(project)!} external={!project.data.caseStudy}>{project.data.title}</RowLink>
 					) : (
 						project.data.title
 					)}

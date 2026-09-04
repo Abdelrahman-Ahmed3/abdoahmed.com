@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import ProfileLinks from '../components/ProfileLinks.astro';
 import ProjectList from '../components/ProjectList.astro';
+import RowLink from '../components/RowLink.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { certifications, education, site, skills, type EducationEntry } from '../data/site';
 
@@ -17,7 +18,7 @@ const educationPeriod = (entry: EducationEntry) => {
 
 <BaseLayout>
 	<section class:list={['hero', 'shell', { 'hero--with-image': Boolean(site.heroImage) }]} aria-labelledby="intro-title">
-		<div class="hero__intro-area">
+		<div class="hero__intro-area" data-reveal>
 			<h1 id="intro-title">{site.name}</h1>
 			<div class="hero__context">
 				{site.heroContext.map((paragraph) => <p class="hero__intro">{paragraph}</p>)}
@@ -26,7 +27,7 @@ const educationPeriod = (entry: EducationEntry) => {
 			<ProfileLinks className="hero__links" />
 		</div>
 		{site.heroImage && (
-			<figure class="hero__visual">
+			<figure class="hero__visual" data-reveal data-reveal-order="1">
 				<img
 					class:list={{ 'image--rounded': site.heroImage.rounded }}
 					src={site.heroImage.src}
@@ -42,26 +43,23 @@ const educationPeriod = (entry: EducationEntry) => {
 	</section>
 
 	<section class="major-section shell" id="background" aria-label="Background">
-		<header class="major-section__label">
-			<p class="eyebrow">01 / Background</p>
+		<header class="major-section__label" data-reveal>
+			<p class="eyebrow"><span class="section-number">01</span> / Background</p>
 		</header>
 
 		<div class="major-section__content">
 			<section class="subsection" aria-labelledby="education-title">
-				<h2 class="subsection__heading" id="education-title">Education</h2>
+				<h2 class="subsection__heading heading-accent" id="education-title" data-reveal>Education</h2>
 				<div class="editorial-list">
-					{education.map((entry) => (
-						<article class="editorial-row">
+					{education.map((entry, index) => (
+						<article class:list={['editorial-row', { 'interactive-row': Boolean(entry.institutionUrl) }]} data-reveal data-reveal-order={index % 4}>
 							<p class="editorial-row__date">{educationPeriod(entry)}</p>
 							<div class="editorial-row__main">
 								<h3>{entry.degree ?? entry.programme ?? 'Programme not added'}</h3>
 								{entry.degree && entry.programme && <p>{entry.programme}</p>}
 								<p>
 									{entry.institutionUrl ? (
-										<a href={entry.institutionUrl} target="_blank" rel="noopener noreferrer">
-											{entry.institution}<span aria-hidden="true"> ↗</span>
-											<span class="sr-only"> (opens in a new tab)</span>
-										</a>
+										<RowLink href={entry.institutionUrl} external>{entry.institution}</RowLink>
 									) : entry.institution}
 								</p>
 								{entry.description && <p>{entry.description}</p>}
@@ -111,15 +109,19 @@ const educationPeriod = (entry: EducationEntry) => {
 
 			{certifications.length > 0 && (
 				<section class="subsection" aria-labelledby="certifications-title">
-					<h2 class="subsection__heading subsection__heading--secondary" id="certifications-title">Certifications</h2>
+					<h2 class="subsection__heading subsection__heading--secondary heading-accent" id="certifications-title" data-reveal>Certifications</h2>
 					<div class="editorial-list">
-						{certifications.map((entry) => (
-							<article class="editorial-row">
+						{certifications.map((entry, index) => (
+							<article class:list={['editorial-row', { 'interactive-row': entry.status === 'earned' && Boolean(entry.credentialUrl) }]} data-reveal data-reveal-order={index % 4}>
 								<p class="editorial-row__date">
 									{entry.status === 'in-progress' ? 'In progress' : entry.issueDate ?? 'Date not added'}
 								</p>
 								<div class="editorial-row__main">
-									<h3>{entry.name}</h3>
+									<h3>
+										{entry.status === 'earned' && entry.credentialUrl ? (
+											<RowLink href={entry.credentialUrl} external>{entry.name}</RowLink>
+										) : entry.name}
+									</h3>
 									<p>{entry.issuer}</p>
 									{entry.description && <p>{entry.description}</p>}
 								</div>
@@ -129,7 +131,7 @@ const educationPeriod = (entry: EducationEntry) => {
 									{entry.status === 'earned' && entry.credentialId && <p>ID {entry.credentialId}</p>}
 									{entry.status === 'earned' && entry.credentialUrl && (
 										<a href={entry.credentialUrl} target="_blank" rel="noopener noreferrer">
-											View credential<span aria-hidden="true"> ↗</span>
+											View credential<span class="accent-arrow" aria-hidden="true"> ↗</span>
 											<span class="sr-only"> (opens in a new tab)</span>
 										</a>
 									)}
@@ -143,13 +145,13 @@ const educationPeriod = (entry: EducationEntry) => {
 	</section>
 
 	<section class="major-section shell" id="work" aria-label="Work">
-		<header class="major-section__label">
-			<p class="eyebrow">02 / Work</p>
+		<header class="major-section__label" data-reveal>
+			<p class="eyebrow"><span class="section-number">02</span> / Work</p>
 		</header>
 
 		<div class="major-section__content">
-			<div class="work-heading">
-				<h2 class="subsection__heading" id="work-title">Selected projects</h2>
+			<div class="work-heading" data-reveal>
+				<h2 class="subsection__heading heading-accent" id="work-title">Selected projects</h2>
 				<section class="work-heading__skills" id="skills" aria-labelledby="skills-title">
 					<h3 id="skills-title">Skills &amp; tools</h3>
 					<ul class="skill-list" aria-label="Skills and tools">
@@ -158,7 +160,7 @@ const educationPeriod = (entry: EducationEntry) => {
 				</section>
 			</div>
 			<ProjectList projects={projects} />
-			<p class="section-link"><a href="/projects/">View all projects <span aria-hidden="true">↗</span></a></p>
+			<p class="section-link"><a href="/projects/">View all projects <span class="accent-arrow" aria-hidden="true">↗</span></a></p>
 		</div>
 	</section>
 </BaseLayout>
