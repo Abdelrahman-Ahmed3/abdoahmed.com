@@ -5,6 +5,7 @@ const siteForm = document.querySelector('#site-form');
 const projectList = document.querySelector('#project-list');
 let projects = [];
 let currentProjectId = null;
+const orderableRowIds = new Set(['education', 'certifications']);
 
 const rowDefinitions = {
 	'project-images': [
@@ -113,6 +114,28 @@ function configureCornerRadiusControl(row) {
 	syncCornerRadiusControl(checkbox, range);
 }
 
+function refreshRowOrderControls(container) {
+	const rows = [...container.children].filter((child) => child.matches('[data-row]'));
+	for (const [index, row] of rows.entries()) {
+		const up = row.querySelector('[data-move-row="up"]');
+		const down = row.querySelector('[data-move-row="down"]');
+		if (!up || !down) continue;
+		up.disabled = index === 0;
+		down.disabled = index === rows.length - 1;
+		up.setAttribute('aria-label', `Move item ${index + 1} up`);
+		down.setAttribute('aria-label', `Move item ${index + 1} down`);
+	}
+}
+
+function moveRow(row, direction) {
+	const container = row.parentElement;
+	const sibling = direction === 'up' ? row.previousElementSibling : row.nextElementSibling;
+	if (!container || !sibling) return;
+	if (direction === 'up') container.insertBefore(row, sibling);
+	else container.insertBefore(sibling, row);
+	refreshRowOrderControls(container);
+}
+
 function addRow(containerId, initial = {}) {
 	const container = document.querySelector(`#${containerId}`);
 	const row = document.createElement('div');
@@ -160,15 +183,29 @@ function addRow(containerId, initial = {}) {
 
 	const actions = document.createElement('div');
 	actions.className = 'repeatable-row__actions';
+	if (orderableRowIds.has(containerId)) {
+		for (const [direction, label] of [['up', '↑ Move up'], ['down', '↓ Move down']]) {
+			const move = document.createElement('button');
+			move.type = 'button';
+			move.dataset.moveRow = direction;
+			move.textContent = label;
+			move.addEventListener('click', () => moveRow(row, direction));
+			actions.append(move);
+		}
+	}
 	const remove = document.createElement('button');
 	remove.type = 'button';
 	remove.className = 'danger';
 	remove.textContent = 'Remove';
-	remove.addEventListener('click', () => row.remove());
+	remove.addEventListener('click', () => {
+		row.remove();
+		refreshRowOrderControls(container);
+	});
 	actions.append(remove);
 	row.append(fields, actions);
 	container.append(row);
 	configureCornerRadiusControl(row);
+	refreshRowOrderControls(container);
 }
 
 function replaceRows(containerId, rows) {

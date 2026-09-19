@@ -82,6 +82,24 @@ test('site updates validate before atomic replacement', async (t) => {
 	assert.equal((await repository.update(updated)).site.location, 'Alexandria');
 });
 
+test('site updates preserve education and certification order', async (t) => {
+	const root = await makeRepositoryFixture(t);
+	const repository = new SiteRepository(root);
+	const updated = structuredClone(validSiteContent);
+	updated.education = [
+		{ institution: 'Second university', programme: 'Second programme' },
+		{ institution: 'First university', degree: 'First degree' },
+	];
+	updated.certifications = [
+		{ name: 'Second certificate', issuer: 'Second issuer', status: 'earned' },
+		{ name: 'First certificate', issuer: 'First issuer', status: 'in-progress' },
+	];
+
+	const saved = await repository.update(updated);
+	assert.deepEqual(saved.education.map((entry) => entry.institution), ['Second university', 'First university']);
+	assert.deepEqual(saved.certifications.map((entry) => entry.name), ['Second certificate', 'First certificate']);
+});
+
 test('managed content directories cannot escape through symlinks or junctions', async (t) => {
 	const root = await makeRepositoryFixture(t);
 	const outside = await mkdtemp(path.join(tmpdir(), 'portfolio-editor-outside-'));

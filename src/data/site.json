@@ -50,6 +50,14 @@
   ],
   "certifications": [
     {
+      "name": "AWS AI Practitioner Certificate",
+      "issuer": "Amazon Web Services",
+      "issueDate": "September 15, 2026",
+      "expirationDate": "September 15, 2029",
+      "credentialUrl": "https://www.credly.com/badges/a9987338-df6c-4a4b-a56a-9cb52f9089d1",
+      "status": "earned"
+    },
+    {
       "name": "Introduction To Data Science",
       "issuer": "Cisco Networking Academy",
       "issueDate": "26 July, 2026",
@@ -61,13 +69,6 @@
       "issuer": "Cisco Networking Academy",
       "issueDate": "29 July, 2026",
       "credentialUrl": "https://www.credly.com/badges/c1e2da12-3a94-419d-8a16-b3385297f510",
-      "status": "earned"
-    },
-    {
-      "name": "AWS AI Practitioner Certificate",
-      "issuer": "Manara",
-      "issueDate": "30 August, 2026",
-      "credentialUrl": "https://app.manara.tech/verify-certificate?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjZXJ0aWZpY2F0ZUlkIjo0NDI3NywiaWF0IjoxNzg4MDY1NjA5fQ.LWwrr_ZZGltfR0VPH5M7x-C8pLK7PAdroq-UC2xv5VU",
       "status": "earned"
     }
   ],
