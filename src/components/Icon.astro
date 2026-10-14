@@ -1,0 +1,64 @@
+---
+interface Props {
+	name: string;
+	size?: string;
+	class?: string;
+	label?: string;
+}
+
+const { name, size = '1em', class: className, label } = Astro.props;
+const ariaHidden = !label;
+---
+
+{name === 'github' ? (
+	<svg class:list={['icon', className]} width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden={ariaHidden} aria-label={label} role={label ? 'img' : undefined} focusable="false">
+		<path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3Z" />
+	</svg>
+) : name === 'linkedin' ? (
+	<svg class:list={['icon', className]} width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden={ariaHidden} aria-label={label} role={label ? 'img' : undefined} focusable="false">
+		<path d="M20.5 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.2 1.4-2.2 2.9v5.7H9.4V9h3.4v1.6h.1c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.3 2.4 4.3 5.5v6.3ZM5.3 7.4a2.1 2.1 0 1 1 0-4.1 2.1 2.1 0 0 1 0 4.1Zm1.8 13.1H3.6V9h3.5v11.5ZM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0Z" />
+	</svg>
+) : name === 'email' ? (
+	<svg class:list={['icon', className]} width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden={ariaHidden} aria-label={label} role={label ? 'img' : undefined} focusable="false">
+		<path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z" />
+	</svg>
+) : name === 'globe' ? (
+	<svg class:list={['icon', className]} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden={ariaHidden} aria-label={label} role={label ? 'img' : undefined} focusable="false">
+		<circle cx="12" cy="12" r="10" /><path d="M2 12h20" /><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z" />
+	</svg>
+) : (name === 'users' || name === 'people' || name === 'group') ? (
+	<svg class:list={['icon', className]} width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden={ariaHidden} aria-label={label} role={label ? 'img' : undefined} focusable="false">
+		<path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" />
+	</svg>
+) : name === 'phone' ? (
+	<svg class:list={['icon', className]} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden={ariaHidden} aria-label={label} role={label ? 'img' : undefined} focusable="false">
+		<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.1 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.7 12.8 12.8 0 0 0 .7 2.8 2 2 0 0 1-.5 2.1L8.1 9.7a16 16 0 0 0 6 6l1.1-1.1a2 2 0 0 1 2.1-.5 12.8 12.8 0 0 0 2.8.7 2 2 0 0 1 1.9 2.1Z" />
+	</svg>
+) : name === 'download' ? (
+	<svg class:list={['icon', className]} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden={ariaHidden} aria-label={label} role={label ? 'img' : undefined} focusable="false">
+		<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" />
+	</svg>
+) : name === 'languages' ? (
+	<svg class:list={['icon', className]} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden={ariaHidden} aria-label={label} role={label ? 'img' : undefined} focusable="false">
+		<path d="m5 8 6 6" /><path d="m4 14 6-6 2-3" /><path d="M2 5h12" /><path d="M7 2h1" /><path d="m22 22-5-10-5 10" /><path d="M14 18h6" />
+	</svg>
+) : name === 'python' ? (
+	<svg class:list={['icon', className]} width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden={ariaHidden} aria-label={label} role={label ? 'img' : undefined} focusable="false">
+		<path d="M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z" />
+	</svg>
+) : name === 'java' ? (
+	<svg class:list={['icon', className]} width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden={ariaHidden} aria-label={label} role={label ? 'img' : undefined} focusable="false">
+		<path d="M8.9 18.6s-1 .6.7.8c2 .2 3.1.2 5.3-.2 0 0 .6.4 1.4.7-5 2.1-11.3-.1-7.4-1.3Zm-.6-3.1s-1.1.8.6.9c2.2.2 3.9.2 6.9-.3 0 0 .4.4 1 .6-6 1.8-12.7.1-8.5-1.2Z" />
+		<path d="M13.5 11c1.2 1.4-.3 2.7-.3 2.7s3.1-1.6 1.7-3.6c-1.3-1.9-2.4-2.8 3.2-6.1 0 0-8.7 2.2-4.6 7Z" />
+		<path d="M19.3 20.4s.7.6-.8 1.1c-2.9.9-12.1 1.2-14.7 0-.9-.4.8-1 1.4-1.1.6-.1.9-.1.9-.1-1-.7-6.8 1.5-2.9 2.1 10.5 1.7 19.1-.8 16.1-2Zm-8-7.7s-4.8 1.1-1.7 1.5c1.3.2 3.9.1 6.3-.1 2-.1 4-.4 4-.4s-.7.3-1.2.6c-4.9 1.3-14.4.7-11.7-.6 2.3-1.1 4.3-1 4.3-1ZM17 15.3c5-2.6 2.7-5.1 1.1-4.8-.4.1-.6.2-.6.2s.1-.3.5-.4c3.4-1.2 6 3.5-1 5.4 0 0 .1-.1 0-.4Z" />
+		<path d="M14.5 0s2.8 2.8-2.6 7.1c-4.3 3.4-1 5.4 0 7.6-2.5-2.3-4.4-4.3-3.1-6.1C10.6 6.2 15.7 4.7 14.5 0Z" />
+	</svg>
+) : name === 'discord' ? (
+	<svg class:list={['icon', className]} width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden={ariaHidden} aria-label={label} role={label ? 'img' : undefined} focusable="false">
+		<path d="M20.3 4.4A19.5 19.5 0 0 0 15.5 3c-.2.4-.5 1-.7 1.4a18 18 0 0 0-5.6 0C9 3.9 8.6 3.4 8.5 3a19.5 19.5 0 0 0-4.8 1.5C.5 9.8-.3 15 .1 20.1a19.7 19.7 0 0 0 6 3 14.8 14.8 0 0 0 1.3-2.1 12.8 12.8 0 0 1-2-.9l.5-.4a14 14 0 0 0 12 0l.5.4a12.8 12.8 0 0 1-2 1 14.8 14.8 0 0 0 1.2 2 19.6 19.6 0 0 0 6-3c.5-5.9-.9-11-3.8-15.7ZM8 16.9c-1.3 0-2.4-1.2-2.4-2.7S6.6 11.5 8 11.5s2.5 1.2 2.4 2.7c0 1.5-1 2.7-2.4 2.7Zm8 0c-1.3 0-2.4-1.2-2.4-2.7s1-2.7 2.4-2.7 2.5 1.2 2.4 2.7c0 1.5-1 2.7-2.4 2.7Z" />
+	</svg>
+) : name === 'git' ? (
+	<svg class:list={['icon', className]} width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden={ariaHidden} aria-label={label} role={label ? 'img' : undefined} focusable="false">
+		<path d="M23.5 11.1 12.9.5a1.6 1.6 0 0 0-2.3 0L8.6 2.5l2.9 2.9a1.9 1.9 0 0 1 2.4 2.4l2.8 2.8a1.9 1.9 0 1 1-1.1 1l-2.6-2.6v6.9a1.9 1.9 0 1 1-1.6-.1V8.8a1.9 1.9 0 0 1-1-2.5L7.5 3.4.5 10.4a1.6 1.6 0 0 0 0 2.3l10.6 10.6a1.6 1.6 0 0 0 2.3 0l10.1-10.2a1.6 1.6 0 0 0 0-2Z" />
+	</svg>
+) : null}

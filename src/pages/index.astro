@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import Icon from '../components/Icon.astro';
 import ProfileLinks from '../components/ProfileLinks.astro';
 import ProjectList from '../components/ProjectList.astro';
 import RowLink from '../components/RowLink.astro';
@@ -113,9 +114,25 @@ const educationPeriod = (entry: EducationEntry) => {
 					<div class="editorial-list">
 						{certifications.map((entry, index) => (
 							<article class:list={['editorial-row', { 'interactive-row': entry.status === 'earned' && Boolean(entry.credentialUrl) }]} data-reveal data-reveal-order={index % 4}>
-								<p class="editorial-row__date">
-									{entry.status === 'in-progress' ? 'In progress' : entry.issueDate ?? 'Date not added'}
-								</p>
+								<div class="editorial-row__date-col">
+									<p class="editorial-row__date">
+										{entry.status === 'in-progress' ? 'In progress' : entry.issueDate ?? 'Date not added'}
+									</p>
+									<p class="editorial-row__status">{entry.status === 'earned' ? 'Earned' : 'In progress'}</p>
+									{entry.status === 'earned' && entry.expirationDate && <p class="editorial-row__expiry">Expires {entry.expirationDate}</p>}
+									{entry.status === 'earned' && entry.credentialId && <p class="editorial-row__cred-id">ID {entry.credentialId}</p>}
+									{entry.status === 'earned' && entry.credentialUrl && (
+										<a
+											class="editorial-row__cred-link"
+											href={entry.credentialUrl}
+											target="_blank"
+											rel="noopener noreferrer"
+										>
+											View credential<span class="accent-arrow" aria-hidden="true"> ↗</span>
+											<span class="sr-only"> (opens in a new tab)</span>
+										</a>
+									)}
+								</div>
 								<div class="editorial-row__main">
 									<h3>
 										{entry.status === 'earned' && entry.credentialUrl ? (
@@ -126,14 +143,35 @@ const educationPeriod = (entry: EducationEntry) => {
 									{entry.description && <p>{entry.description}</p>}
 								</div>
 								<div class="editorial-row__meta">
-									<p>{entry.status === 'earned' ? 'Earned' : 'In progress'}</p>
-									{entry.status === 'earned' && entry.expirationDate && <p>Expires {entry.expirationDate}</p>}
-									{entry.status === 'earned' && entry.credentialId && <p>ID {entry.credentialId}</p>}
-									{entry.status === 'earned' && entry.credentialUrl && (
-										<a href={entry.credentialUrl} target="_blank" rel="noopener noreferrer">
-											View credential<span class="accent-arrow" aria-hidden="true"> ↗</span>
-											<span class="sr-only"> (opens in a new tab)</span>
-										</a>
+									{entry.logo && (
+										entry.credentialUrl ? (
+											<a
+												class="certification-logo"
+												href={entry.credentialUrl}
+												target="_blank"
+												rel="noopener noreferrer"
+												aria-label={`View ${entry.name} credential (opens in a new tab)`}
+											>
+												<img
+													src={entry.logo.src}
+													alt={entry.logo.alt}
+													width={entry.logo.width}
+													height={entry.logo.height}
+													loading="lazy"
+													decoding="async"
+												/>
+											</a>
+										) : (
+											<img
+												class="certification-logo"
+												src={entry.logo.src}
+												alt={entry.logo.alt}
+												width={entry.logo.width}
+												height={entry.logo.height}
+												loading="lazy"
+												decoding="async"
+											/>
+										)
 									)}
 								</div>
 							</article>
@@ -155,7 +193,7 @@ const educationPeriod = (entry: EducationEntry) => {
 				<section class="work-heading__skills" id="skills" aria-labelledby="skills-title">
 					<h3 id="skills-title">Skills &amp; tools</h3>
 					<ul class="skill-list" aria-label="Skills and tools">
-						{skills.map((skill) => <li class:list={{ 'placeholder-text': skill.placeholder }}>{skill.name}</li>)}
+						{skills.map((skill) => <li class:list={{ 'placeholder-text': skill.placeholder }}>{skill.icon && <Icon name={skill.icon} size="1.25rem" class="skill-icon" />}{skill.name}</li>)}
 					</ul>
 				</section>
 			</div>

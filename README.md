@@ -19,10 +19,12 @@ Requires Node.js 22.19 or newer.
 
 ```sh
 npm install
-npm run dev
+npm run dev -- --background
 ```
 
 The development server is available at `http://localhost:4321`.
+
+Manage the background server with `npm run astro -- dev status`, `npm run astro -- dev logs`, and `npm run astro -- dev stop`.
 
 Useful checks:
 

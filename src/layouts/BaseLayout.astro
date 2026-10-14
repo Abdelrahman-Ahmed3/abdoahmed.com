@@ -8,12 +8,14 @@ interface Props {
 	title?: string;
 	description?: string;
 	canonicalPath?: string;
+	noindex?: boolean;
 }
 
 const {
 	title = site.title,
 	description = site.description,
 	canonicalPath = Astro.url.pathname,
+	noindex = false,
 } = Astro.props;
 
 const canonicalUrl = new URL(canonicalPath, site.url);
@@ -26,6 +28,7 @@ const canonicalUrl = new URL(canonicalPath, site.url);
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
 		<meta name="description" content={description} />
+		{noindex && <meta name="robots" content="noindex" />}
 		<link rel="canonical" href={canonicalUrl} />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta property="og:type" content="website" />

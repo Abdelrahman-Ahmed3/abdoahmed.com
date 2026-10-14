@@ -1,5 +1,6 @@
 ---
 import { site } from '../data/site';
+import Icon from './Icon.astro';
 
 interface Props {
 	label?: string;
@@ -18,11 +19,13 @@ const { label = 'Profile links', className } = Astro.props;
 					target={link.external ? '_blank' : undefined}
 					rel={link.external ? 'me noopener noreferrer' : 'me'}
 				>
+					{link.icon && <Icon name={link.icon} class="profile-link-icon" />}
 					{link.label}{link.external && <span class="accent-arrow" aria-hidden="true"> ↗</span>}
 					{link.external && <span class="sr-only"> (opens in a new tab)</span>}
 				</a>
 			) : (
 				<span class="profile-link-missing" title={`${link.label} URL not added`}>
+					{link.icon && <Icon name={link.icon} class="profile-link-icon" />}
 					{link.label}<span class="sr-only"> — URL not added</span>
 				</span>
 			)}
@@ -30,7 +33,10 @@ const { label = 'Profile links', className } = Astro.props;
 	))}
 	{site.email && (
 		<li>
-			<a href={`mailto:${site.email}`}>Email<span class="accent-arrow" aria-hidden="true"> ↗</span></a>
+			<a href={`mailto:${site.email}`}>
+				<Icon name="email" class="profile-link-icon" />
+				Email<span class="accent-arrow" aria-hidden="true"> ↗</span>
+			</a>
 		</li>
 	)}
 </ul>

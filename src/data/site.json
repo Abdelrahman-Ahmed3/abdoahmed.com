@@ -10,7 +10,9 @@
     "location": "Alexandria, Egypt",
     "heroImage": {
       "src": "/images/profile/pfp.jpeg",
-      "alt": "test",
+      "alt": "Abdelrahman monogram: a geometric letter A on a dark background",
+      "width": 2160,
+      "height": 2160,
       "rounded": true,
       "cornerRadius": 24
     },
@@ -50,40 +52,62 @@
   ],
   "certifications": [
     {
-      "name": "AWS AI Practitioner Certificate",
-      "issuer": "Amazon Web Services",
+      "name": "AWS Certified AI Practitioner",
+      "issuer": "Amazon Web Services Training and Certification",
       "issueDate": "September 15, 2026",
       "expirationDate": "September 15, 2029",
       "credentialUrl": "https://www.credly.com/badges/a9987338-df6c-4a4b-a56a-9cb52f9089d1",
-      "status": "earned"
+      "status": "earned",
+      "logo": {
+        "src": "/images/certifications/aws-certified-ai-practitioner.png",
+        "alt": "AWS Certified AI Practitioner badge",
+        "width": 512,
+        "height": 512
+      }
     },
     {
-      "name": "Introduction To Data Science",
-      "issuer": "Cisco Networking Academy",
-      "issueDate": "26 July, 2026",
+      "name": "Introduction to Data Science",
+      "issuer": "Cisco",
+      "issueDate": "July 26, 2026",
       "credentialUrl": "https://www.credly.com/badges/502fdd80-486f-4309-956c-72847ad8311d",
-      "status": "earned"
+      "status": "earned",
+      "logo": {
+        "src": "/images/certifications/cisco-intro-to-data-science.png",
+        "alt": "Cisco Introduction to Data Science badge",
+        "width": 512,
+        "height": 512
+      }
     },
     {
-      "name": "Introduction To Modern AI",
-      "issuer": "Cisco Networking Academy",
-      "issueDate": "29 July, 2026",
+      "name": "Introduction to Modern AI",
+      "issuer": "Cisco",
+      "issueDate": "July 29, 2026",
       "credentialUrl": "https://www.credly.com/badges/c1e2da12-3a94-419d-8a16-b3385297f510",
-      "status": "earned"
+      "status": "earned",
+      "logo": {
+        "src": "/images/certifications/cisco-intro-to-modern-ai.png",
+        "alt": "Cisco Introduction to Modern AI badge",
+        "width": 512,
+        "height": 512
+      }
     }
   ],
   "skills": [
     {
-      "name": "Python"
+      "name": "Python",
+      "icon": "python"
     },
     {
-      "name": "Java"
+      "name": "Java",
+      "icon": "java"
     },
     {
-      "name": "discord.py"
+      "name": "discord.py",
+      "icon": "discord"
     },
     {
-      "name": "Git"
+      "name": "Git",
+      "icon": "git"
     }
   ]
 }

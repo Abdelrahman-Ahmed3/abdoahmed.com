@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
 import RowLink from './RowLink.astro';
 
 interface Props {
@@ -15,7 +16,15 @@ const primaryHref = (project: CollectionEntry<'projects'>) =>
 <div class="project-list">
 	{projects.map((project, index) => (
 		<article class:list={['project-row', { 'interactive-row': Boolean(primaryHref(project)) }]} data-reveal data-reveal-order={index % 4}>
-			<p class="project-row__number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</p>
+			<div class="project-row__visual" aria-hidden="true">
+				{project.data.icon ? (
+					<div class="project-row__icon-badge">
+						<Icon name={project.data.icon} size="1.45rem" class="project-row__icon" />
+					</div>
+				) : (
+					<span class="project-row__number">{String(index + 1).padStart(2, '0')}</span>
+				)}
+			</div>
 			<div class="project-row__main">
 				<h3>
 					{primaryHref(project) ? (

@@ -56,11 +56,14 @@ export function createContentSchemas(z) {
 		credentialId: optionalText,
 		status: z.enum(['earned', 'in-progress']),
 		description: optionalText,
+		icon: optionalText,
+		logo: imageSchema.omit({ caption: true }).optional(),
 	}).strict();
 	const skillEntrySchema = z.object({
 		name: z.string().trim().min(1),
 		category: optionalText,
 		placeholder: z.boolean().optional(),
+		icon: optionalText,
 	}).strict();
 	const siteContentSchema = z.object({
 		site: z.object({
@@ -92,6 +95,7 @@ export function createContentSchemas(z) {
 		caseStudy: z.boolean().default(false),
 		order: z.number().int().min(0).default(999),
 		draft: z.boolean().default(false),
+		icon: optionalText,
 	};
 	const projectEditableDataSchema = z.object({
 		...projectShape,
