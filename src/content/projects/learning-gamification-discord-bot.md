@@ -19,4 +19,4 @@ I built LinguaBot for the [Linguazad community](https://linguazad.com/) to encou
 
 Weekly task streaks give members a reason to keep coming back without requiring daily activity. The bot adds streak bonuses, sends points updates and reminders before streaks expire, and maintains leaderboards with roles for monthly winners.
 
-Admins can configure activity channels, adjust points and streaks, and manually reward submissions. The bot has been deployed in Linguazad; its effect on member retention is still being evaluated.
+Members can check their streak, shield status, and deadline from Discord. Admins can configure activity channels, adjust points and streaks, and manually reward submissions.
