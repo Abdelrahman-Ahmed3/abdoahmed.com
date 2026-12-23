@@ -27,6 +27,7 @@ const rowDefinitions = {
 		{ key: 'institution', label: 'Institution' },
 		{ key: 'degree', label: 'Degree' },
 		{ key: 'programme', label: 'Programme' },
+		{ key: 'cgpa', label: 'CGPA' },
 		{ key: 'startDate', label: 'Start date' },
 		{ key: 'endDate', label: 'End date' },
 		{ key: 'current', label: 'Current', type: 'checkbox' },
@@ -254,7 +255,7 @@ function newProject() {
 
 function fillProject(project) {
 	currentProjectId = project.id;
-	for (const field of ['fileSlug', 'title', 'slug', 'summary', 'date', 'status', 'category', 'order', 'repositoryUrl', 'liveUrl', 'body']) {
+	for (const field of ['fileSlug', 'title', 'slug', 'summary', 'impact', 'date', 'status', 'category', 'order', 'repositoryUrl', 'liveUrl', 'body']) {
 		setValue(field, field === 'fileSlug' ? project.fileSlug : field === 'body' ? project.body : project.data[field]);
 	}
 	setValue('technologies', project.data.technologies.join('\n'));
@@ -297,6 +298,7 @@ function collectProject() {
 			title: value('title'),
 			...(optional('slug') ? { slug: optional('slug') } : {}),
 			summary: value('summary'),
+			...(optional('impact') ? { impact: optional('impact') } : {}),
 			date: value('date'),
 			...(optional('status') ? { status: optional('status') } : {}),
 			technologies: value('technologies').split(/\r?\n/).map((item) => item.trim()).filter(Boolean),
@@ -371,13 +373,14 @@ function collectSite() {
 			institution: entry.institution,
 			degree: entry.degree,
 			programme: entry.programme,
+			cgpa: entry.cgpa,
 			startDate: entry.startDate,
 			endDate: entry.endDate,
 			current: entry.current || undefined,
 			location: entry.location,
 			description: entry.description,
 			institutionUrl: entry.institutionUrl,
-		}, ['degree', 'programme', 'startDate', 'endDate', 'current', 'location', 'description', 'institutionUrl']);
+		}, ['degree', 'programme', 'cgpa', 'startDate', 'endDate', 'current', 'location', 'description', 'institutionUrl']);
 		if (entry.logoSrc) {
 			result.logo = compactOptional({
 				src: entry.logoSrc,

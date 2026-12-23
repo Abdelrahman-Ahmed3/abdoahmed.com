@@ -2,7 +2,7 @@
 title: Vidora
 summary: A Windows downloader for video and audio with timestamp-based clips, Premiere Pro export presets, and drag-and-drop into an editor.
 date: 2026-08-07
-status: Released
+status: Downloadable
 technologies:
   - Python
   - PySide6

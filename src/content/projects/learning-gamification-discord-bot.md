@@ -1,7 +1,10 @@
 ---
 title: LinguaBot
+slug: linguabot
 summary: A Discord bot built for the Linguazad community that rewards language-learning activities with points, weekly streaks, and leaderboards.
+impact: "76% more VIP learner messages in the 11 weeks after rewards launched"
 date: 2026-02-27
+status: Live
 technologies:
   - Python
   - discord.py
@@ -9,8 +12,8 @@ technologies:
 repositoryUrl: https://github.com/Abdelrahman-Ahmed3/Linguabot
 featured: true
 category: Education
-caseStudy: false
-order: 4
+caseStudy: true
+order: 0
 icon: languages
 draft: false
 ---

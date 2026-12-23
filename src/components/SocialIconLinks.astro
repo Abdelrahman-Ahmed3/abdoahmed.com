@@ -27,11 +27,4 @@ import SocialIcon from './SocialIcon.astro';
 			)}
 		</li>
 	))}
-	{site.email && (
-		<li>
-			<a href={`mailto:${site.email}`} aria-label="Email" title={`Email ${site.email}`}>
-				<SocialIcon name="email" label="Email" />
-			</a>
-		</li>
-	)}
 </ul>

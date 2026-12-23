@@ -4,10 +4,11 @@ import Icon from './Icon.astro';
 import RowLink from './RowLink.astro';
 
 interface Props {
+	heading?: 'h2' | 'h3';
 	projects: CollectionEntry<'projects'>[];
 }
 
-const { projects } = Astro.props;
+const { projects, heading: Heading = 'h3' } = Astro.props;
 const projectHref = (project: CollectionEntry<'projects'>) => `/projects/${project.data.slug ?? project.id}/`;
 const primaryHref = (project: CollectionEntry<'projects'>) =>
 	project.data.caseStudy ? projectHref(project) : project.data.liveUrl ?? project.data.repositoryUrl;
@@ -26,28 +27,30 @@ const primaryHref = (project: CollectionEntry<'projects'>) =>
 				)}
 			</div>
 			<div class="project-row__main">
-				<h3>
+				<Heading class="project-row__title">
 					{primaryHref(project) ? (
 						<RowLink href={primaryHref(project)!} external={!project.data.caseStudy}>{project.data.title}</RowLink>
 					) : (
 						project.data.title
 					)}
-				</h3>
+				</Heading>
 				<p>{project.data.summary}</p>
-				{(project.data.caseStudy || project.data.liveUrl || project.data.repositoryUrl) && (
+				{project.data.impact && <p class="project-row__impact">{project.data.impact}</p>}
+			</div>
+			<div class="project-row__details">
+				<div class="project-row__meta">
+					{project.data.status && <span>{project.data.status}</span>}
+					<time datetime={project.data.date.toISOString()}>{project.data.date.getUTCFullYear()}</time>
+				</div>
+				<ul class="project-row__technologies" aria-label={`${project.data.title} technologies`}>
+					{project.data.technologies.map((technology) => <li>{technology}</li>)}
+				</ul>
+				{(project.data.liveUrl || project.data.repositoryUrl) && (
 					<ul class="project-row__links" aria-label={`${project.data.title} links`}>
-						{project.data.caseStudy && <li><a href={projectHref(project)}>Read more</a></li>}
-						{project.data.liveUrl && <li><a href={project.data.liveUrl}>Live site</a></li>}
-						{project.data.repositoryUrl && <li><a href={project.data.repositoryUrl}>Source</a></li>}
+						{project.data.liveUrl && <li><a href={project.data.liveUrl} aria-label={`Live site for ${project.data.title}`}>Live site</a></li>}
+						{project.data.repositoryUrl && <li><a href={project.data.repositoryUrl} aria-label={`Source for ${project.data.title}`}>Source</a></li>}
 					</ul>
 				)}
-			</div>
-			<ul class="project-row__technologies" aria-label={`${project.data.title} technologies`}>
-				{project.data.technologies.map((technology) => <li>{technology}</li>)}
-			</ul>
-			<div class="project-row__meta">
-				{project.data.status && <span>{project.data.status}</span>}
-				<time datetime={project.data.date.toISOString()}>{project.data.date.getFullYear()}</time>
 			</div>
 		</article>
 	))}

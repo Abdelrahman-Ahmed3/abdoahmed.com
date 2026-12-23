@@ -20,6 +20,7 @@ function orderedFrontmatter(data) {
 		title: data.title,
 		...(data.slug ? { slug: data.slug } : {}),
 		summary: data.summary,
+		...(data.impact ? { impact: data.impact } : {}),
 		date: data.date,
 		...(data.status ? { status: data.status } : {}),
 		technologies: data.technologies,

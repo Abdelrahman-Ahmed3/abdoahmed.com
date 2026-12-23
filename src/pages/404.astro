@@ -1,13 +1,16 @@
 ---
+import { site } from '../data/site';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout title="Page not found — Abdelrahman Ahmed" description="The requested page could not be found." canonicalPath="/404.html" noindex>
+<BaseLayout title={`Page not found — ${site.name}`} description="The requested page could not be found." canonicalPath="/404.html" noindex>
 	<section class="page-header shell error-page">
-		<nav class="parent-nav" aria-label="Parent page"><a href="/"><span class="accent-arrow" aria-hidden="true">←</span> Home</a></nav>
 		<p class="eyebrow">404</p>
 		<h1>Page not found</h1>
 		<p>The page may have moved or no longer exists.</p>
-		<p><a href="/">Return home</a></p>
+		<nav class="parent-nav" aria-label="Page navigation">
+			<a href="/"><span class="accent-arrow" aria-hidden="true">←</span> Home</a>
+			<a href="/projects/">Browse projects</a>
+		</nav>
 	</section>
 </BaseLayout>

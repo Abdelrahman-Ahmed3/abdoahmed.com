@@ -7,7 +7,7 @@ import SocialIconLinks from './SocialIconLinks.astro';
 	<div class="shell site-footer__inner">
 		<div class="site-footer__meta">
 			<p>© {new Date().getFullYear()} {site.name}</p>
-			<p>Built with Astro. Content lives in the repository.</p>
+			{site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}
 		</div>
 		<div class="site-footer__actions">
 			<SocialIconLinks />

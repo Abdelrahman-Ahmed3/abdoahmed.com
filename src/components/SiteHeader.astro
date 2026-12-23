@@ -14,7 +14,7 @@ const sectionHref = (id: string) => `${onHomePage ? '' : '/'}#${id}`;
 				<li><a href={sectionHref('background')} data-section-link={onHomePage ? 'background' : undefined}>Background</a></li>
 				<li><a href={sectionHref('work')} data-section-link={onHomePage ? 'work' : undefined}>Work</a></li>
 				<li><a href="/projects/" aria-current={onProjectsPage ? 'page' : undefined}>All projects</a></li>
-				<li><a href={sectionHref('contact')} data-section-link={onHomePage ? 'contact' : undefined}>Contact</a></li>
+				<li><a href="#contact" data-section-link={onHomePage ? 'contact' : undefined}>Contact</a></li>
 			</ul>
 		</nav>
 	</div>

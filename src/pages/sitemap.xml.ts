@@ -3,7 +3,7 @@ import { site } from '../data/site';
 
 export async function GET() {
 	const projects = await getCollection('projects', ({ data }) => !data.draft && data.caseStudy);
-	const paths = ['/', '/projects/', ...projects.map((project) => `/projects/${project.id}/`)];
+	const paths = ['/', '/projects/', ...projects.map((project) => `/projects/${project.data.slug ?? project.id}/`)];
 	const urls = paths
 		.map((path) => `  <url><loc>${new URL(path, site.url).href}</loc></url>`)
 		.join('\n');

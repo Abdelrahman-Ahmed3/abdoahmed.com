@@ -13,7 +13,7 @@ const projects = (await getCollection('projects', ({ data }) => !data.draft && d
 
 const educationPeriod = (entry: EducationEntry) => {
 	const end = entry.current ? 'Present' : entry.endDate;
-	return [entry.startDate, end].filter(Boolean).join(' — ') || 'Dates not added';
+	return [entry.startDate, end].filter(Boolean).join(' — ');
 };
 ---
 
@@ -26,21 +26,22 @@ const educationPeriod = (entry: EducationEntry) => {
 			</div>
 			{site.location && <p class="hero__location">{site.location}</p>}
 			<ProfileLinks className="hero__links" />
+			{site.heroImage && (
+				<figure class="hero__visual">
+					<img
+						class:list={{ 'image--rounded': site.heroImage.rounded }}
+						src={site.heroImage.src}
+						alt={site.heroImage.alt}
+						width={site.heroImage.width}
+						height={site.heroImage.height}
+						style={site.heroImage.rounded ? `--image-corner-radius: ${site.heroImage.cornerRadius ?? 16}px` : undefined}
+						loading="eager"
+						fetchpriority="high"
+						decoding="async"
+					/>
+				</figure>
+			)}
 		</div>
-		{site.heroImage && (
-			<figure class="hero__visual" data-reveal data-reveal-order="1">
-				<img
-					class:list={{ 'image--rounded': site.heroImage.rounded }}
-					src={site.heroImage.src}
-					alt={site.heroImage.alt}
-					width={site.heroImage.width}
-					height={site.heroImage.height}
-					style={site.heroImage.rounded ? `--image-corner-radius: ${site.heroImage.cornerRadius ?? 16}px` : undefined}
-					loading="eager"
-					decoding="async"
-				/>
-			</figure>
-		)}
 	</section>
 
 	<section class="major-section shell" id="background" aria-label="Background">
@@ -54,51 +55,34 @@ const educationPeriod = (entry: EducationEntry) => {
 				<div class="editorial-list">
 					{education.map((entry, index) => (
 						<article class:list={['editorial-row', { 'interactive-row': Boolean(entry.institutionUrl) }]} data-reveal data-reveal-order={index % 4}>
-							<p class="editorial-row__date">{educationPeriod(entry)}</p>
 							<div class="editorial-row__main">
-								<h3>{entry.degree ?? entry.programme ?? 'Programme not added'}</h3>
+								<h3>{entry.degree ?? entry.programme}</h3>
 								{entry.degree && entry.programme && <p>{entry.programme}</p>}
 								<p>
 									{entry.institutionUrl ? (
 										<RowLink href={entry.institutionUrl} external>{entry.institution}</RowLink>
 									) : entry.institution}
 								</p>
+								{entry.cgpa && <p class="editorial-row__cgpa">CGPA {entry.cgpa}</p>}
 								{entry.description && <p>{entry.description}</p>}
+							</div>
+							<div class="editorial-row__date-col">
+								<p class="editorial-row__date">{educationPeriod(entry)}</p>
+								{entry.current && entry.endDate && <p>Expected graduation {entry.endDate}</p>}
 							</div>
 							{(entry.logo || entry.location) && (
 								<div class="editorial-row__meta">
 									{entry.logo && (
-										entry.institutionUrl ? (
-											<a
-												class="education-logo"
-												href={entry.institutionUrl}
-												target="_blank"
-												rel="noopener noreferrer"
-												aria-label={`Visit ${entry.institution} website (opens in a new tab)`}
-											>
-												<img
-													class:list={{ 'image--rounded': entry.logo.rounded }}
-													src={entry.logo.src}
-													alt={entry.logo.alt}
-													width={entry.logo.width}
-													height={entry.logo.height}
-													style={entry.logo.rounded ? `--image-corner-radius: ${entry.logo.cornerRadius ?? 16}px` : undefined}
-													loading="lazy"
-													decoding="async"
-												/>
-											</a>
-										) : (
-											<img
-												class:list={['education-logo', { 'image--rounded': entry.logo.rounded }]}
-												src={entry.logo.src}
-												alt={entry.logo.alt}
-												width={entry.logo.width}
-												height={entry.logo.height}
-												style={entry.logo.rounded ? `--image-corner-radius: ${entry.logo.cornerRadius ?? 16}px` : undefined}
-												loading="lazy"
-												decoding="async"
-											/>
-										)
+										<img
+											class:list={['education-logo', { 'image--rounded': entry.logo.rounded }]}
+											src={entry.logo.src}
+											alt={entry.logo.alt}
+											width={entry.logo.width}
+											height={entry.logo.height}
+											style={entry.logo.rounded ? `--image-corner-radius: ${entry.logo.cornerRadius ?? 16}px` : undefined}
+											loading="lazy"
+											decoding="async"
+										/>
 									)}
 									{entry.location && <p>{entry.location}</p>}
 								</div>
@@ -110,29 +94,10 @@ const educationPeriod = (entry: EducationEntry) => {
 
 			{certifications.length > 0 && (
 				<section class="subsection" aria-labelledby="certifications-title">
-					<h2 class="subsection__heading subsection__heading--secondary heading-accent" id="certifications-title" data-reveal>Certifications</h2>
+					<h2 class="subsection__heading heading-accent" id="certifications-title" data-reveal>Certifications</h2>
 					<div class="editorial-list">
 						{certifications.map((entry, index) => (
 							<article class:list={['editorial-row', { 'interactive-row': entry.status === 'earned' && Boolean(entry.credentialUrl) }]} data-reveal data-reveal-order={index % 4}>
-								<div class="editorial-row__date-col">
-									<p class="editorial-row__date">
-										{entry.status === 'in-progress' ? 'In progress' : entry.issueDate ?? 'Date not added'}
-									</p>
-									<p class="editorial-row__status">{entry.status === 'earned' ? 'Earned' : 'In progress'}</p>
-									{entry.status === 'earned' && entry.expirationDate && <p class="editorial-row__expiry">Expires {entry.expirationDate}</p>}
-									{entry.status === 'earned' && entry.credentialId && <p class="editorial-row__cred-id">ID {entry.credentialId}</p>}
-									{entry.status === 'earned' && entry.credentialUrl && (
-										<a
-											class="editorial-row__cred-link"
-											href={entry.credentialUrl}
-											target="_blank"
-											rel="noopener noreferrer"
-										>
-											View credential<span class="accent-arrow" aria-hidden="true"> ↗</span>
-											<span class="sr-only"> (opens in a new tab)</span>
-										</a>
-									)}
-								</div>
 								<div class="editorial-row__main">
 									<h3>
 										{entry.status === 'earned' && entry.credentialUrl ? (
@@ -142,38 +107,25 @@ const educationPeriod = (entry: EducationEntry) => {
 									<p>{entry.issuer}</p>
 									{entry.description && <p>{entry.description}</p>}
 								</div>
-								<div class="editorial-row__meta">
-									{entry.logo && (
-										entry.credentialUrl ? (
-											<a
-												class="certification-logo"
-												href={entry.credentialUrl}
-												target="_blank"
-												rel="noopener noreferrer"
-												aria-label={`View ${entry.name} credential (opens in a new tab)`}
-											>
-												<img
-													src={entry.logo.src}
-													alt={entry.logo.alt}
-													width={entry.logo.width}
-													height={entry.logo.height}
-													loading="lazy"
-													decoding="async"
-												/>
-											</a>
-										) : (
-											<img
-												class="certification-logo"
-												src={entry.logo.src}
-												alt={entry.logo.alt}
-												width={entry.logo.width}
-												height={entry.logo.height}
-												loading="lazy"
-												decoding="async"
-											/>
-										)
-									)}
+								<div class="editorial-row__date-col">
+									{entry.status === 'earned' && entry.issueDate && <p class="editorial-row__date">{entry.issueDate}</p>}
+									{entry.status !== 'earned' && <p class="editorial-row__status">In progress</p>}
+									{entry.status === 'earned' && entry.expirationDate && <p class="editorial-row__expiry">Expires {entry.expirationDate}</p>}
+									{entry.status === 'earned' && entry.credentialId && <p class="editorial-row__cred-id">ID {entry.credentialId}</p>}
 								</div>
+								{entry.logo && (
+									<div class="editorial-row__meta">
+										<img
+											class="certification-logo"
+											src={entry.logo.src}
+											alt={entry.logo.alt}
+											width={entry.logo.width}
+											height={entry.logo.height}
+											loading="lazy"
+											decoding="async"
+										/>
+									</div>
+								)}
 							</article>
 						))}
 					</div>
@@ -198,7 +150,7 @@ const educationPeriod = (entry: EducationEntry) => {
 				</section>
 			</div>
 			<ProjectList projects={projects} />
-			<p class="section-link"><a href="/projects/">View all projects <span class="accent-arrow" aria-hidden="true">↗</span></a></p>
+			<p class="section-link"><a href="/projects/">View all projects <span class="accent-arrow" aria-hidden="true">→</span></a></p>
 		</div>
 	</section>
 </BaseLayout>

@@ -10,12 +10,12 @@ technologies:
   - Node.js
 repositoryUrl: https://github.com/Abdelrahman-Ahmed3/abdoahmed.com
 liveUrl: https://abdoahmed.com
-featured: true
+featured: false
 category: Web
 caseStudy: true
 order: 1
 icon: globe
-draft: false
+draft: true
 ---
 
 My personal software portfolio, built with Astro and TypeScript and published at [abdoahmed.com](https://abdoahmed.com/). Projects live in Markdown, while profile details, education, certifications, skills, and contact links live in a validated JSON file.

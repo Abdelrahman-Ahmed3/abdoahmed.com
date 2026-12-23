@@ -2,10 +2,10 @@
   "site": {
     "name": "Abdelrahman Ahmed",
     "title": "Abdelrahman Ahmed — Personal Website",
-    "description": "The personal software portfolio of Abdelrahman Ahmed, a Computer & Data Science student at Alexandria University.",
+    "description": "The personal software portfolio of Abdelrahman Ahmed, an Intelligent Systems student at Alexandria University.",
     "url": "https://abdoahmed.com",
     "heroContext": [
-      "Computer & Data Science student at Alexandria University, interested in software, intelligent systems, and building useful technical projects."
+      "I study Intelligent Systems at Alexandria University. I build software like LinguaBot for language learners and Vidora for video editors."
     ],
     "location": "Alexandria, Egypt",
     "heroImage": {
@@ -37,6 +37,7 @@
       "institution": "Alexandria University",
       "degree": "Intelligent Systems",
       "programme": "Faculty of Computers & Data Science",
+      "cgpa": "3.81/4.00",
       "startDate": "2025",
       "endDate": "2029",
       "current": true,
@@ -66,19 +67,6 @@
       }
     },
     {
-      "name": "Introduction to Data Science",
-      "issuer": "Cisco",
-      "issueDate": "July 26, 2026",
-      "credentialUrl": "https://www.credly.com/badges/502fdd80-486f-4309-956c-72847ad8311d",
-      "status": "earned",
-      "logo": {
-        "src": "/images/certifications/cisco-intro-to-data-science.png",
-        "alt": "Cisco Introduction to Data Science badge",
-        "width": 512,
-        "height": 512
-      }
-    },
-    {
       "name": "Introduction to Modern AI",
       "issuer": "Cisco",
       "issueDate": "July 29, 2026",
@@ -87,6 +75,19 @@
       "logo": {
         "src": "/images/certifications/cisco-intro-to-modern-ai.png",
         "alt": "Cisco Introduction to Modern AI badge",
+        "width": 512,
+        "height": 512
+      }
+    },
+    {
+      "name": "Introduction to Data Science",
+      "issuer": "Cisco",
+      "issueDate": "July 26, 2026",
+      "credentialUrl": "https://www.credly.com/badges/502fdd80-486f-4309-956c-72847ad8311d",
+      "status": "earned",
+      "logo": {
+        "src": "/images/certifications/cisco-intro-to-data-science.png",
+        "alt": "Cisco Introduction to Data Science badge",
         "width": 512,
         "height": 512
       }

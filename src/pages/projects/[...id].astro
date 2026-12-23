@@ -26,32 +26,10 @@ const projectSlug = project.data.slug ?? project.id;
 	<article class="project-page shell">
 		<header class="project-page__header" data-reveal>
 			<nav class="parent-nav" aria-label="Parent page"><a href="/projects/"><span class="accent-arrow" aria-hidden="true">←</span> Projects</a></nav>
-			<p class="eyebrow">{project.data.category ?? 'Project'} / {project.data.date.getFullYear()}</p>
+			<p class="eyebrow">{project.data.category ?? 'Project'} / {project.data.date.getUTCFullYear()}</p>
 			<h1>{project.data.title}</h1>
 			<p class="project-page__summary">{project.data.summary}</p>
-			<dl class="project-facts">
-				{project.data.status && (
-					<div>
-						<dt>Status</dt>
-						<dd>{project.data.status}</dd>
-					</div>
-				)}
-				{project.data.technologies.length > 0 && (
-					<div>
-						<dt>Technologies</dt>
-						<dd>{project.data.technologies.join(', ')}</dd>
-					</div>
-				)}
-				{(project.data.liveUrl || project.data.repositoryUrl) && (
-					<div>
-						<dt>Links</dt>
-						<dd class="project-facts__links">
-							{project.data.liveUrl && <a href={project.data.liveUrl}>Live site</a>}
-							{project.data.repositoryUrl && <a href={project.data.repositoryUrl}>Source</a>}
-						</dd>
-					</div>
-				)}
-			</dl>
+			{project.data.impact && <p class="project-impact">{project.data.impact}</p>}
 		</header>
 
 		{project.data.images.length > 0 && (
@@ -62,6 +40,8 @@ const projectSlug = project.data.slug ?? project.id;
 							class:list={{ 'image--rounded': image.rounded }}
 							src={image.src}
 							alt={image.alt}
+							width={image.width}
+							height={image.height}
 							style={image.rounded ? `--image-corner-radius: ${image.cornerRadius ?? 16}px` : undefined}
 							loading="lazy"
 						/>
@@ -74,5 +54,29 @@ const projectSlug = project.data.slug ?? project.id;
 		<div class="project-body prose">
 			<Content />
 		</div>
+
+		<dl class="project-facts">
+			{project.data.status && (
+				<div>
+					<dt>Status</dt>
+					<dd>{project.data.status}</dd>
+				</div>
+			)}
+			{project.data.technologies.length > 0 && (
+				<div>
+					<dt>Technologies</dt>
+					<dd>{project.data.technologies.join(', ')}</dd>
+				</div>
+			)}
+			{(project.data.liveUrl || project.data.repositoryUrl) && (
+				<div>
+					<dt>Links</dt>
+					<dd class="project-facts__links">
+						{project.data.liveUrl && <a href={project.data.liveUrl}>Live site</a>}
+						{project.data.repositoryUrl && <a href={project.data.repositoryUrl}>Source</a>}
+					</dd>
+				</div>
+			)}
+		</dl>
 	</article>
 </BaseLayout>

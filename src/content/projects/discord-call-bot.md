@@ -1,7 +1,9 @@
 ---
 title: Discord Call Bot
 summary: A Discord bot that alerts opted-in members after a configurable waiting-room delay and moves participants into target voice channels.
+impact: "5,387 DMs sent · 848 voice-channel moves"
 date: 2025-08-28
+status: Live
 technologies:
   - Python
   - discord.py
@@ -9,8 +11,8 @@ technologies:
 repositoryUrl: https://github.com/Abdelrahman-Ahmed3/DiscordCallBot
 featured: true
 category: Automation
-caseStudy: false
-order: 2
+caseStudy: true
+order: 1
 icon: users
 draft: false
 ---
