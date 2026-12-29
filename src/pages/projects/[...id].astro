@@ -36,7 +36,7 @@ const projectSlug = project.data.slug ?? project.id;
 			<div class="project-images">
 				{project.data.images.map((image) => (
 					<figure>
-						<a href={image.src}>
+						<a href={image.src} aria-haspopup="dialog" aria-label={`Enlarge image: ${image.alt}`}>
 							<img
 								class:list={{ 'image--rounded': image.rounded }}
 								src={image.src}
@@ -50,6 +50,9 @@ const projectSlug = project.data.slug ?? project.id;
 						{image.caption && <figcaption>{image.caption}</figcaption>}
 					</figure>
 				))}
+				<dialog class="image-viewer" aria-label="Enlarged project image">
+					<button type="button" aria-label="Close image">×</button>
+				</dialog>
 			</div>
 		)}
 
@@ -82,3 +85,24 @@ const projectSlug = project.data.slug ?? project.id;
 		</dl>
 	</article>
 </BaseLayout>
+
+<script>
+	const viewer = document.querySelector<HTMLDialogElement>('.image-viewer');
+	if (viewer) {
+		for (const link of document.querySelectorAll<HTMLAnchorElement>('.project-images figure a')) {
+			link.addEventListener('click', (event) => {
+				if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+				const thumbnail = link.querySelector('img');
+				if (!thumbnail) return;
+				event.preventDefault();
+				const image = new Image();
+				image.alt = thumbnail.alt;
+				image.src = thumbnail.currentSrc || thumbnail.src;
+				viewer.append(image);
+				viewer.showModal();
+			});
+		}
+		viewer.addEventListener('click', () => viewer.close());
+		viewer.addEventListener('close', () => viewer.querySelector('img')?.remove());
+	}
+</script>

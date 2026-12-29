@@ -1,9 +1,14 @@
 ---
 import { site } from '../data/site';
+import Icon from './Icon.astro';
 
 const onHomePage = Astro.url.pathname === '/';
-const onProjectsPage = Astro.url.pathname.startsWith('/projects');
-const sectionHref = (id: string) => `${onHomePage ? '' : '/'}#${id}`;
+const onProjectsPage = Astro.url.pathname.startsWith('/projects/');
+const sections = [
+	{ id: 'background', label: 'Education' },
+	{ id: 'work', label: 'Projects' },
+	{ id: 'certifications', label: 'Certifications' },
+];
 ---
 
 <header class="site-header">
@@ -11,11 +16,29 @@ const sectionHref = (id: string) => `${onHomePage ? '' : '/'}#${id}`;
 		<a class="site-mark" href="/" aria-label={`${site.name}, home`}>AA</a>
 		<nav aria-label="Primary navigation">
 			<ul class="nav-list">
-				<li><a href={sectionHref('background')} data-section-link={onHomePage ? 'background' : undefined}>Background</a></li>
-				<li><a href={sectionHref('work')} data-section-link={onHomePage ? 'work' : undefined}>Work</a></li>
-				<li><a href="/projects/" aria-current={onProjectsPage ? 'page' : undefined}>All projects</a></li>
-				<li><a href="#contact" data-section-link={onHomePage ? 'contact' : undefined}>Contact</a></li>
+				{sections.map(({ id, label }) => (
+					<li>
+						<a
+							href={id === 'work' && onProjectsPage ? '/projects/' : `${onHomePage ? '' : '/'}#${id}`}
+							data-section-link={onHomePage ? id : undefined}
+							aria-current={id === 'work' && onProjectsPage ? 'location' : undefined}
+						>{label}</a>
+					</li>
+				))}
 			</ul>
 		</nav>
+		<button class="contact-toggle" popovertarget="contact-links" aria-label="Contact">
+			<Icon name="email" size="1.05rem" />
+			<span>Contact</span>
+		</button>
+		<div popover="auto" id="contact-links">
+			{site.email && <a href={`mailto:${site.email}`}><Icon name="email" />{site.email}</a>}
+			{site.socialLinks.map((link) => link.href && (
+				<a href={link.href} target={link.external ? '_blank' : undefined} rel="me noopener noreferrer">
+					{link.icon && <Icon name={link.icon} />}{link.label}
+					{link.external && <span class="accent-arrow" aria-hidden="true">↗</span>}
+				</a>
+			))}
+		</div>
 	</div>
 </header>

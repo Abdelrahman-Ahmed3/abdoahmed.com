@@ -45,13 +45,10 @@ const educationPeriod = (entry: EducationEntry) => {
 		</div>
 	</section>
 
-	<section class="major-section shell" id="background" aria-label="Background">
+	<section class="major-section shell" id="background" aria-labelledby="education-title">
 		<div class="major-section__content">
-			<section class="subsection" aria-labelledby="education-title">
-				<header class="section-heading" data-reveal>
-					<h2 class="subsection__heading heading-accent" id="education-title">Education</h2>
-					<p class="eyebrow"><span class="section-number">01</span> / Background</p>
-				</header>
+			<div class="subsection">
+				<h2 class="subsection__heading heading-accent" id="education-title" data-reveal>Education</h2>
 				<div class="editorial-list">
 					{education.map((entry, index) => (
 						<article class:list={['editorial-row', 'education-row', { 'interactive-row': Boolean(entry.institutionUrl) }]} data-reveal data-reveal-order={index % 4}>
@@ -85,16 +82,13 @@ const educationPeriod = (entry: EducationEntry) => {
 						</article>
 					))}
 				</div>
-			</section>
+			</div>
 		</div>
 	</section>
 
-	<section class="major-section shell" id="work" aria-label="Work">
+	<section class="major-section shell" id="work" aria-labelledby="work-title">
 		<div class="major-section__content">
-			<div class="section-heading" data-reveal>
-				<h2 class="subsection__heading heading-accent" id="work-title">Selected projects</h2>
-				<p class="eyebrow"><span class="section-number">02</span> / Work</p>
-			</div>
+			<h2 class="subsection__heading heading-accent" id="work-title" data-reveal>Selected projects</h2>
 			{skills.length > 0 && (
 				<section class="work-skills" id="skills" aria-labelledby="skills-title" data-reveal>
 					<h3 id="skills-title">Skills &amp; tools</h3>
