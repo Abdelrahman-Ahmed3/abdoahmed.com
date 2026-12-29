@@ -2,7 +2,7 @@
 title: Discord Call Bot
 summary: A Discord bot that alerts opted-in members after a configurable waiting-room delay and moves participants into target voice channels.
 impact: "5,387 DMs sent · 848 voice-channel moves"
-date: 2025-08-28
+date: 2025-09-20
 status: Live
 technologies:
   - Python
@@ -17,7 +17,19 @@ icon: users
 draft: false
 ---
 
-Built for study groups, gaming servers, and project teams, Discord Call Bot watches a designated waiting voice channel and alerts members who have opted in after a configurable delay. Members subscribe through an opt-in message, while server administrators manage the waiting room, notification delay, and target channels through slash commands.
+## Why I built it
+
+Before starting university, I wanted to find out whether I'd enjoy programming, so I decided to build something that solved a problem of my own.
+
+Whenever I wanted to hang out with friends on Discord, I had two options. I could join a voice channel and hope someone noticed, or I could message friends individually to see who was available.
+
+I wanted joining a call to be enough. So I built a bot that lets members opt into notifications whenever someone is waiting for company.
+
+This was my first software project, and my friends and I have been using it since September 2025.
+
+## How it works
+
+Discord Call Bot watches a designated waiting voice channel and alerts members who have opted in after a configurable delay. Members subscribe through an opt-in message, while server administrators manage the waiting room, notification delay, and target channels through slash commands.
 
 When someone joins a waiting member, the bot moves participants into the configured target channel. An optional second target provides another destination when the first is occupied.
 

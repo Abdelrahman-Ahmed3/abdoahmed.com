@@ -18,6 +18,16 @@ icon: languages
 draft: false
 ---
 
-I built German before bed to follow Germantoon’s A1.1 and A1.2 courses at my own pace. The tracker organizes all 63 video lessons, keeps homework alongside each lesson, and shows completed lessons on a calendar. A short self-check unlocks A1.2, and the finish estimate adjusts to the learner’s pace.
+## Why I built it
+
+I wanted to learn German through Germantoon's A1 course on YouTube, but I struggled to stay consistent without a structured study plan.
+
+I built German before bed to give the course that structure, with regular reminders and a flexible study schedule that accommodates my irregular sleeping hours.
+
+Since I had a deadline in mind, I also wanted a way to know whether I was on track. The tracker estimates my completion date based on my study pace, allowing me to adjust accordingly.
+
+## How it works
+
+The tracker organizes all 63 video lessons across A1.1 and A1.2, keeps homework alongside each lesson, and shows completed lessons on a calendar. A short self-check unlocks A1.2.
 
 Learners can choose their study days, time zone, and when their study day ends, so a lesson finished after midnight can count toward the previous evening. Browser reminders can be enabled separately on a phone and desktop. Progress recorded offline syncs when the connection returns.

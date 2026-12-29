@@ -12,8 +12,8 @@ const projects = (await getCollection('projects', ({ data }) => !data.draft && d
 );
 
 const educationPeriod = (entry: EducationEntry) => {
-	const end = entry.current ? 'Present' : entry.endDate;
-	return [entry.startDate, end].filter(Boolean).join(' — ');
+	const end = entry.current ? (entry.endDate ? `${entry.endDate} (expected)` : 'Present') : entry.endDate;
+	return [entry.startDate, end].filter(Boolean).join('–');
 };
 ---
 
@@ -27,14 +27,15 @@ const educationPeriod = (entry: EducationEntry) => {
 			{site.location && <p class="hero__location">{site.location}</p>}
 			<ProfileLinks className="hero__links" />
 			{site.heroImage && (
-				<figure class="hero__visual">
+				<figure
+					class:list={['hero__visual', { 'image--rounded': site.heroImage.rounded }]}
+					style={site.heroImage.rounded ? `--image-corner-radius: ${site.heroImage.cornerRadius ?? 16}px` : undefined}
+				>
 					<img
-						class:list={{ 'image--rounded': site.heroImage.rounded }}
 						src={site.heroImage.src}
 						alt={site.heroImage.alt}
 						width={site.heroImage.width}
 						height={site.heroImage.height}
-						style={site.heroImage.rounded ? `--image-corner-radius: ${site.heroImage.cornerRadius ?? 16}px` : undefined}
 						loading="eager"
 						fetchpriority="high"
 						decoding="async"
@@ -45,47 +46,41 @@ const educationPeriod = (entry: EducationEntry) => {
 	</section>
 
 	<section class="major-section shell" id="background" aria-label="Background">
-		<header class="major-section__label" data-reveal>
-			<p class="eyebrow"><span class="section-number">01</span> / Background</p>
-		</header>
-
 		<div class="major-section__content">
 			<section class="subsection" aria-labelledby="education-title">
-				<h2 class="subsection__heading heading-accent" id="education-title" data-reveal>Education</h2>
+				<header class="section-heading" data-reveal>
+					<h2 class="subsection__heading heading-accent" id="education-title">Education</h2>
+					<p class="eyebrow"><span class="section-number">01</span> / Background</p>
+				</header>
 				<div class="editorial-list">
 					{education.map((entry, index) => (
-						<article class:list={['editorial-row', { 'interactive-row': Boolean(entry.institutionUrl) }]} data-reveal data-reveal-order={index % 4}>
+						<article class:list={['editorial-row', 'education-row', { 'interactive-row': Boolean(entry.institutionUrl) }]} data-reveal data-reveal-order={index % 4}>
 							<div class="editorial-row__main">
-								<h3>{entry.degree ?? entry.programme}</h3>
-								{entry.degree && entry.programme && <p>{entry.programme}</p>}
-								<p>
+								<h3>
 									{entry.institutionUrl ? (
-										<RowLink href={entry.institutionUrl} external>{entry.institution}</RowLink>
-									) : entry.institution}
-								</p>
-								{entry.cgpa && <p class="editorial-row__cgpa">CGPA {entry.cgpa}</p>}
+										<RowLink href={entry.institutionUrl} external>{entry.degree ?? entry.programme}</RowLink>
+									) : entry.degree ?? entry.programme}
+								</h3>
+								{entry.degree && entry.programme && <p class="education-row__faculty">{entry.programme}</p>}
+								{!entry.logo && <p>{entry.institution}</p>}
+								{entry.location && <p>{entry.location}</p>}
 								{entry.description && <p>{entry.description}</p>}
 							</div>
-							<div class="editorial-row__date-col">
+							<div class="editorial-row__date-col education-row__details">
+								{entry.cgpa && <p class="editorial-row__cgpa">CGPA {entry.cgpa}</p>}
 								<p class="editorial-row__date">{educationPeriod(entry)}</p>
-								{entry.current && entry.endDate && <p>Expected graduation {entry.endDate}</p>}
 							</div>
-							{(entry.logo || entry.location) && (
-								<div class="editorial-row__meta">
-									{entry.logo && (
-										<img
-											class:list={['education-logo', { 'image--rounded': entry.logo.rounded }]}
-											src={entry.logo.src}
-											alt={entry.logo.alt}
-											width={entry.logo.width}
-											height={entry.logo.height}
-											style={entry.logo.rounded ? `--image-corner-radius: ${entry.logo.cornerRadius ?? 16}px` : undefined}
-											loading="lazy"
-											decoding="async"
-										/>
-									)}
-									{entry.location && <p>{entry.location}</p>}
-								</div>
+							{entry.logo && (
+								<img
+									class:list={['editorial-row__meta', 'education-logo', { 'image--rounded': entry.logo.rounded }]}
+									src={entry.logo.src}
+									alt={entry.logo.alt}
+									width={entry.logo.width}
+									height={entry.logo.height}
+									style={entry.logo.rounded ? `--image-corner-radius: ${entry.logo.cornerRadius ?? 16}px` : undefined}
+									loading="lazy"
+									decoding="async"
+								/>
 							)}
 						</article>
 					))}
@@ -95,7 +90,7 @@ const educationPeriod = (entry: EducationEntry) => {
 			{certifications.length > 0 && (
 				<section class="subsection" aria-labelledby="certifications-title">
 					<h2 class="subsection__heading heading-accent" id="certifications-title" data-reveal>Certifications</h2>
-					<div class="editorial-list">
+					<div class="editorial-list certification-list">
 						{certifications.map((entry, index) => (
 							<article class:list={['editorial-row', { 'interactive-row': entry.status === 'earned' && Boolean(entry.credentialUrl) }]} data-reveal data-reveal-order={index % 4}>
 								<div class="editorial-row__main">
@@ -135,20 +130,19 @@ const educationPeriod = (entry: EducationEntry) => {
 	</section>
 
 	<section class="major-section shell" id="work" aria-label="Work">
-		<header class="major-section__label" data-reveal>
-			<p class="eyebrow"><span class="section-number">02</span> / Work</p>
-		</header>
-
 		<div class="major-section__content">
-			<div class="work-heading" data-reveal>
+			<div class="section-heading" data-reveal>
 				<h2 class="subsection__heading heading-accent" id="work-title">Selected projects</h2>
-				<section class="work-heading__skills" id="skills" aria-labelledby="skills-title">
+				<p class="eyebrow"><span class="section-number">02</span> / Work</p>
+			</div>
+			{skills.length > 0 && (
+				<section class="work-skills" id="skills" aria-labelledby="skills-title" data-reveal>
 					<h3 id="skills-title">Skills &amp; tools</h3>
 					<ul class="skill-list" aria-label="Skills and tools">
 						{skills.map((skill) => <li class:list={{ 'placeholder-text': skill.placeholder }}>{skill.icon && <Icon name={skill.icon} size="1.25rem" class="skill-icon" />}{skill.name}</li>)}
 					</ul>
 				</section>
-			</div>
+			)}
 			<ProjectList projects={projects} />
 			<p class="section-link"><a href="/projects/">View all projects <span class="accent-arrow" aria-hidden="true">→</span></a></p>
 		</div>

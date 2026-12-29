@@ -5,16 +5,16 @@
     "description": "The personal software portfolio of Abdelrahman Ahmed, an Intelligent Systems student at Alexandria University.",
     "url": "https://abdoahmed.com",
     "heroContext": [
-      "I study Intelligent Systems at Alexandria University. I build software like LinguaBot for language learners and Vidora for video editors."
+      "Intelligent Systems student at Alexandria University, building software to solve practical problems and exploring machine learning, AI, and embedded systems."
     ],
     "location": "Alexandria, Egypt",
     "heroImage": {
-      "src": "/images/profile/pfp.jpeg",
-      "alt": "Abdelrahman monogram: a geometric letter A on a dark background",
-      "width": 2160,
-      "height": 2160,
+      "src": "/images/profile/abdelrahman.webp",
+      "alt": "Abdelrahman Ahmed smiling in a brown jacket",
+      "width": 1408,
+      "height": 2523,
       "rounded": true,
-      "cornerRadius": 24
+      "cornerRadius": 16
     },
     "socialLinks": [
       {
@@ -41,7 +41,6 @@
       "startDate": "2025",
       "endDate": "2029",
       "current": true,
-      "location": "Alexandria, Egypt",
       "institutionUrl": "https://fcds.alexu.edu.eg/index.php/en/",
       "logo": {
         "src": "/images/education/alexandria-university.png",

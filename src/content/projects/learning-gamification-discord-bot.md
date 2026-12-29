@@ -1,7 +1,7 @@
 ---
 title: LinguaBot
 slug: linguabot
-summary: A Discord bot built for the Linguazad community that rewards language-learning activities with points, weekly streaks, and leaderboards.
+summary: A Discord bot built for the LinguaZad community that rewards language-learning activities with points, weekly streaks, and leaderboards.
 impact: "76% more VIP learner messages in the 11 weeks after rewards launched"
 date: 2026-02-27
 status: Live
@@ -18,8 +18,17 @@ icon: languages
 draft: false
 ---
 
-I built LinguaBot for the [Linguazad community](https://linguazad.com/) to encourage participation through friendly competition. Built with Python, discord.py, and Firebase Firestore, it awards points for writing, speaking, dictation, questions, recommendations, and task submissions.
+## Why I built it
 
-Weekly task streaks give members a reason to keep coming back without requiring daily activity. The bot adds streak bonuses, sends points updates and reminders before streaks expire, and maintains leaderboards with roles for monthly winners.
+The [LinguaZad community](https://linguazad.com/) needed a way to encourage consistent student engagement and improve member retention. I drew inspiration from Duolingo's streak system, having maintained a German learning streak there for over a year. I saw firsthand how effective streaks could be at bringing people back, but I also noticed how easily I could maintain a streak without actually learning anything.
+
+I made two design decisions to address this:
+
+1. I tied streaks to worksheet submissions to ensure that maintaining a streak required meaningful participation.
+2. I chose weekly streaks over daily ones to keep the workload manageable and prevent students from feeling demotivated by losing their streak over a busy day or two.
+
+## How it works
+
+LinguaBot awards points for writing, speaking, dictation, questions, recommendations, and task submissions. The bot adds streak bonuses, sends points updates and reminders before streaks expire, and maintains leaderboards with roles for monthly winners.
 
 Members can check their streak, shield status, and deadline from Discord. Admins can configure activity channels, adjust points and streaks, and manually reward submissions.
