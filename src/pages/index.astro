@@ -86,46 +86,6 @@ const educationPeriod = (entry: EducationEntry) => {
 					))}
 				</div>
 			</section>
-
-			{certifications.length > 0 && (
-				<section class="subsection" aria-labelledby="certifications-title">
-					<h2 class="subsection__heading heading-accent" id="certifications-title" data-reveal>Certifications</h2>
-					<div class="editorial-list certification-list">
-						{certifications.map((entry, index) => (
-							<article class:list={['editorial-row', { 'interactive-row': entry.status === 'earned' && Boolean(entry.credentialUrl) }]} data-reveal data-reveal-order={index % 4}>
-								<div class="editorial-row__main">
-									<h3>
-										{entry.status === 'earned' && entry.credentialUrl ? (
-											<RowLink href={entry.credentialUrl} external>{entry.name}</RowLink>
-										) : entry.name}
-									</h3>
-									<p>{entry.issuer}</p>
-									{entry.description && <p>{entry.description}</p>}
-								</div>
-								<div class="editorial-row__date-col">
-									{entry.status === 'earned' && entry.issueDate && <p class="editorial-row__date">{entry.issueDate}</p>}
-									{entry.status !== 'earned' && <p class="editorial-row__status">In progress</p>}
-									{entry.status === 'earned' && entry.expirationDate && <p class="editorial-row__expiry">Expires {entry.expirationDate}</p>}
-									{entry.status === 'earned' && entry.credentialId && <p class="editorial-row__cred-id">ID {entry.credentialId}</p>}
-								</div>
-								{entry.logo && (
-									<div class="editorial-row__meta">
-										<img
-											class="certification-logo"
-											src={entry.logo.src}
-											alt={entry.logo.alt}
-											width={entry.logo.width}
-											height={entry.logo.height}
-											loading="lazy"
-											decoding="async"
-										/>
-									</div>
-								)}
-							</article>
-						))}
-					</div>
-				</section>
-			)}
 		</div>
 	</section>
 
@@ -147,4 +107,44 @@ const educationPeriod = (entry: EducationEntry) => {
 			<p class="section-link"><a href="/projects/">View all projects <span class="accent-arrow" aria-hidden="true">→</span></a></p>
 		</div>
 	</section>
+
+	{certifications.length > 0 && (
+		<section class="major-section shell" id="certifications" aria-labelledby="certifications-title">
+			<h2 class="subsection__heading heading-accent" id="certifications-title" data-reveal>Certifications</h2>
+			<div class="editorial-list certification-list">
+				{certifications.map((entry, index) => (
+					<article class:list={['editorial-row', { 'interactive-row': entry.status === 'earned' && Boolean(entry.credentialUrl) }]} data-reveal data-reveal-order={index % 4}>
+						<div class="editorial-row__main">
+							<h3>
+								{entry.status === 'earned' && entry.credentialUrl ? (
+									<RowLink href={entry.credentialUrl} external>{entry.name}</RowLink>
+								) : entry.name}
+							</h3>
+							<p>{entry.issuer}</p>
+							{entry.description && <p>{entry.description}</p>}
+						</div>
+						<div class="editorial-row__date-col">
+							{entry.status === 'earned' && entry.issueDate && <p class="editorial-row__date">{entry.issueDate}</p>}
+							{entry.status !== 'earned' && <p class="editorial-row__status">In progress</p>}
+							{entry.status === 'earned' && entry.expirationDate && <p class="editorial-row__expiry">Expires {entry.expirationDate}</p>}
+							{entry.status === 'earned' && entry.credentialId && <p class="editorial-row__cred-id">ID {entry.credentialId}</p>}
+						</div>
+						{entry.logo && (
+							<div class="editorial-row__meta">
+								<img
+									class="certification-logo"
+									src={entry.logo.src}
+									alt={entry.logo.alt}
+									width={entry.logo.width}
+									height={entry.logo.height}
+									loading="lazy"
+									decoding="async"
+								/>
+							</div>
+						)}
+					</article>
+				))}
+			</div>
+		</section>
+	)}
 </BaseLayout>

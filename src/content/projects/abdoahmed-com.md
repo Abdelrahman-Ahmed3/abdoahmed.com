@@ -15,6 +15,13 @@ category: Web
 caseStudy: true
 order: 1
 icon: globe
+images:
+  - src: /images/projects/portfolio.webp
+    width: 1620
+    height: 675
+    rounded: true
+    alt: "Portfolio homepage with profile photo, introduction and contact links"
+    caption: "Homepage captured on 29 December 2026."
 draft: false
 ---
 

@@ -14,6 +14,12 @@ category: Automation
 caseStudy: true
 order: 1
 icon: users
+images:
+  - src: /images/projects/call-bot.png
+    width: 1280
+    height: 360
+    rounded: true
+    alt: "The bot sent 5,387 direct messages and moved users between voice channels 848 times."
 draft: false
 ---
 

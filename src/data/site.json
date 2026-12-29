@@ -11,8 +11,8 @@
     "heroImage": {
       "src": "/images/profile/abdelrahman.webp",
       "alt": "Abdelrahman Ahmed smiling in a brown jacket",
-      "width": 1408,
-      "height": 2523,
+      "width": 1081,
+      "height": 1081,
       "rounded": true,
       "cornerRadius": 16
     },

@@ -36,15 +36,17 @@ const projectSlug = project.data.slug ?? project.id;
 			<div class="project-images">
 				{project.data.images.map((image) => (
 					<figure>
-						<img
-							class:list={{ 'image--rounded': image.rounded }}
-							src={image.src}
-							alt={image.alt}
-							width={image.width}
-							height={image.height}
-							style={image.rounded ? `--image-corner-radius: ${image.cornerRadius ?? 16}px` : undefined}
-							loading="lazy"
-						/>
+						<a href={image.src}>
+							<img
+								class:list={{ 'image--rounded': image.rounded }}
+								src={image.src}
+								alt={image.alt}
+								width={image.width}
+								height={image.height}
+								style={image.rounded ? `--image-corner-radius: ${image.cornerRadius ?? 16}px` : undefined}
+								loading="lazy"
+							/>
+						</a>
 						{image.caption && <figcaption>{image.caption}</figcaption>}
 					</figure>
 				))}

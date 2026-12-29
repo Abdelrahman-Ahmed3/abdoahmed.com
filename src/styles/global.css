@@ -284,14 +284,6 @@ main .shell,
 	height: auto;
 }
 
-/* Preserve the selected square framing only for this portrait. */
-.hero__visual img[src$="/abdelrahman.webp"] {
-	aspect-ratio: 1;
-	object-fit: cover;
-	object-position: 50% 54%;
-	transform: translate(14.45%, -14.9%) scale(1.302);
-}
-
 .image--rounded {
 	border-radius: var(--image-corner-radius, 1rem);
 }
@@ -956,17 +948,32 @@ main .shell,
 
 .project-images {
 	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr));
 	gap: var(--space-4);
-	margin-bottom: var(--space-7);
+	max-width: var(--measure);
+	margin-bottom: var(--space-5);
+}
+
+.project-images:has(figure + figure) {
+	max-width: none;
 }
 
 .project-images figure {
 	margin: 0;
 }
 
+.project-images a {
+	display: block;
+	width: fit-content;
+	max-width: 100%;
+	cursor: zoom-in;
+}
+
 .project-images img {
 	display: block;
-	width: 100%;
+	width: auto;
+	max-width: 100%;
+	max-height: 22rem;
 	height: auto;
 	border: 1px solid var(--color-border);
 }

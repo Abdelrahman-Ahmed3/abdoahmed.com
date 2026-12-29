@@ -15,6 +15,19 @@ category: Education
 caseStudy: true
 order: 0
 icon: languages
+images:
+  - src: /images/projects/vip-averages.png
+    width: 2160
+    height: 954
+    rounded: true
+    alt: "Weekly messages rose from 6.5 to 11.4 and messages per active learner rose from 10.1 to 25.0."
+    caption: "VIP learner activity in the 11 weeks before and after rewards launched on 2 October 2026."
+  - src: /images/projects/learners-anonymous.png
+    width: 2160
+    height: 1206
+    rounded: true
+    alt: "Message counts before and after rewards for learners A through E went from 15 to 51, 12 to 38, 0 to 19, 7 to 11 and 20 to 6."
+    caption: "Four of the five learners sent more messages after launch."
 draft: false
 ---
 

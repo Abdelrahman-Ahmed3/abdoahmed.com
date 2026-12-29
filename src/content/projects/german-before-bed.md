@@ -15,6 +15,13 @@ category: Web
 caseStudy: true
 order: 2
 icon: languages
+images:
+  - src: /images/projects/german-progress.webp
+    width: 1610
+    height: 1060
+    rounded: true
+    alt: "Study calendar and estimated finish date for a learner who completed 17 of 33 A1.1 videos"
+    caption: "Progress dashboard with sample data, captured on 29 December 2026."
 draft: false
 ---
 

@@ -14,6 +14,13 @@ category: Desktop
 caseStudy: true
 order: 3
 icon: download
+images:
+  - src: /images/projects/vidora.webp
+    width: 532
+    height: 404
+    rounded: true
+    alt: "Vidora with 1080p video, the Premiere Pro preset and a clip from 0:00 to 1:30"
+    caption: "Clip selection in Vidora for Windows, captured on 29 December 2026."
 draft: false
 ---
 
