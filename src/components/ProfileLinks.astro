@@ -1,5 +1,6 @@
 ---
 import { site } from '../data/site';
+import EmailLink from './EmailLink.astro';
 import Icon from './Icon.astro';
 
 interface Props {
@@ -33,10 +34,10 @@ const { label = 'Profile links', className } = Astro.props;
 	))}
 	{site.email && (
 		<li>
-			<a href={`mailto:${site.email}`}>
+			<EmailLink>
 				<Icon name="email" class="profile-link-icon" />
 				Email<span class="accent-arrow" aria-hidden="true"> ↗</span>
-			</a>
+			</EmailLink>
 		</li>
 	)}
 </ul>

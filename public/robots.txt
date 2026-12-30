@@ -1,4 +1,9 @@
 User-agent: *
 Allow: /
 
+# Training crawlers absent from Cloudflare's managed directives.
+User-agent: DeepseekBot
+User-agent: xAI-Bot
+Disallow: /
+
 Sitemap: https://abdoahmed.com/sitemap.xml

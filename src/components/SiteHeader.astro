@@ -1,5 +1,6 @@
 ---
 import { site } from '../data/site';
+import EmailLink from './EmailLink.astro';
 import Icon from './Icon.astro';
 
 const onHomePage = Astro.url.pathname === '/';
@@ -32,7 +33,7 @@ const sections = [
 			<span>Contact</span>
 		</button>
 		<div popover="auto" id="contact-links">
-			{site.email && <a href={`mailto:${site.email}`}><Icon name="email" />{site.email}</a>}
+			<EmailLink><Icon name="email" />{site.email}</EmailLink>
 			{site.socialLinks.map((link) => link.href && (
 				<a href={link.href} target={link.external ? '_blank' : undefined} rel="me noopener noreferrer">
 					{link.icon && <Icon name={link.icon} />}{link.label}

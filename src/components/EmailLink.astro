@@ -1,0 +1,13 @@
+---
+import { site } from '../data/site';
+
+// Cloudflare otherwise rewrites mailto links to an endpoint that returns 404 to crawlers.
+---
+
+{site.email && (
+	<>
+		<Fragment set:html={'<!--email_off-->'} />
+		<a href={`mailto:${site.email}`}><slot>{site.email}</slot></a>
+		<Fragment set:html={'<!--/email_off-->'} />
+	</>
+)}

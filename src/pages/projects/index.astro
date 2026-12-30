@@ -7,12 +7,17 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort(
 	(a, b) => b.data.date.getTime() - a.data.date.getTime(),
 );
+const preview = {
+	src: '/images/projects/portfolio.webp',
+	alt: 'Homepage of the abdoahmed.com software portfolio',
+};
 ---
 
 <BaseLayout
 	title={`Projects | ${site.name}`}
-	description={`Software projects by ${site.name}.`}
+	description={`Explore web apps, desktop software, and Discord bots by ${site.name}, with case studies on how each project was built.`}
 	canonicalPath="/projects/"
+	image={preview}
 >
 	<header class="page-header shell" data-reveal>
 		<nav class="parent-nav" aria-label="Parent page"><a href="/"><span class="accent-arrow" aria-hidden="true">←</span> Home</a></nav>

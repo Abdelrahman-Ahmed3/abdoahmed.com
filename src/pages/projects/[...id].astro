@@ -7,7 +7,7 @@ export async function getStaticPaths() {
 	const projects = await getCollection('projects', ({ data }) => !data.draft && data.caseStudy);
 
 	return projects.map((project) => ({
-		params: { id: project.data.slug ?? project.id },
+		params: { id: project.id },
 		props: { project },
 	}));
 }
@@ -19,8 +19,7 @@ interface Props {
 const { project } = Astro.props;
 const { Content } = await render(project);
 const title = `${project.data.pageTitle ?? project.data.title} | ${site.name}`;
-const projectSlug = project.data.slug ?? project.id;
-const canonicalPath = `/projects/${projectSlug}/`;
+const canonicalPath = `/projects/${project.id}/`;
 const structuredData = {
 	'@context': 'https://schema.org',
 	'@type': 'SoftwareSourceCode',

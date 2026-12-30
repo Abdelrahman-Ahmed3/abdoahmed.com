@@ -1,16 +1,24 @@
 ---
+import { getCollection } from 'astro:content';
 import { site } from '../data/site';
+import EmailLink from './EmailLink.astro';
 import SocialIconLinks from './SocialIconLinks.astro';
+
+const [portfolio] = await getCollection('projects', ({ data, filePath }) =>
+	data.caseStudy && !data.draft && filePath?.split(/[/\\]/).at(-1) === 'abdoahmed-com.md',
+);
+const portfolioPath = portfolio && `/projects/${portfolio.id}/`;
 ---
 
 <footer class="site-footer" id="contact">
 	<div class="shell site-footer__inner">
 		<div class="site-footer__meta">
 			<p>© {new Date().getFullYear()} {site.name}</p>
-			{site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}
+			<EmailLink />
 		</div>
 		<div class="site-footer__actions">
 			<SocialIconLinks />
+			{portfolioPath && Astro.url.pathname !== portfolioPath && <a href={portfolioPath}>About this site</a>}
 			<a href="#main-content">Back to top</a>
 		</div>
 	</div>

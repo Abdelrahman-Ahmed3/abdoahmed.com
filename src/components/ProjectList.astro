@@ -9,7 +9,7 @@ interface Props {
 }
 
 const { projects, heading: Heading = 'h3' } = Astro.props;
-const projectHref = (project: CollectionEntry<'projects'>) => `/projects/${project.data.slug ?? project.id}/`;
+const projectHref = (project: CollectionEntry<'projects'>) => `/projects/${project.id}/`;
 const primaryHref = (project: CollectionEntry<'projects'>) =>
 	project.data.caseStudy ? projectHref(project) : project.data.liveUrl ?? project.data.repositoryUrl;
 ---
