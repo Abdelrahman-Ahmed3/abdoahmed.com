@@ -82,6 +82,8 @@ Write the longer project description here. Remove optional fields that do not ap
 
 Project images belong in `public/images/projects/`. Add image paths and descriptive alternative text using the optional `images` frontmatter field defined by the content schema.
 
+Use the optional `pageTitle` to describe a project in browser tabs, search results and link previews. The site appends your name automatically. Keep `title` short for the heading and project lists. The summary and first screenshot also serve as the preview description and image.
+
 ## Build and deployment
 
 `npm run build` writes the static site to `dist/`. No Cloudflare adapter is required because there is no server-side runtime.

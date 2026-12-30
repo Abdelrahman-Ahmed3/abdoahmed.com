@@ -1,7 +1,7 @@
 ---
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { site } from '../../data/site';
+import { author, site } from '../../data/site';
 
 export async function getStaticPaths() {
 	const projects = await getCollection('projects', ({ data }) => !data.draft && data.caseStudy);
@@ -18,11 +18,23 @@ interface Props {
 
 const { project } = Astro.props;
 const { Content } = await render(project);
-const title = `${project.data.title} | ${site.name}`;
+const title = `${project.data.pageTitle ?? project.data.title} | ${site.name}`;
 const projectSlug = project.data.slug ?? project.id;
+const canonicalPath = `/projects/${projectSlug}/`;
+const structuredData = {
+	'@context': 'https://schema.org',
+	'@type': 'SoftwareSourceCode',
+	name: project.data.title,
+	description: project.data.summary,
+	url: new URL(canonicalPath, site.url).href,
+	author,
+	codeRepository: project.data.repositoryUrl,
+	image: project.data.images.map(({ src }) => new URL(src, site.url).href),
+};
 ---
 
-<BaseLayout title={title} description={project.data.summary} canonicalPath={`/projects/${projectSlug}/`}>
+<BaseLayout title={title} description={project.data.summary} canonicalPath={canonicalPath}
+	image={project.data.images[0]} structuredData={structuredData}>
 	<article class="project-page shell">
 		<header class="project-page__header" data-reveal>
 			<nav class="parent-nav" aria-label="Parent page"><a href="/projects/"><span class="accent-arrow" aria-hidden="true">←</span> Projects</a></nav>
@@ -34,7 +46,7 @@ const projectSlug = project.data.slug ?? project.id;
 
 		{project.data.images.length > 0 && (
 			<div class="project-images">
-				{project.data.images.map((image) => (
+				{project.data.images.map((image, index) => (
 					<figure>
 						<a href={image.src} aria-haspopup="dialog" aria-label={`Enlarge image: ${image.alt}`}>
 							<img
@@ -44,7 +56,7 @@ const projectSlug = project.data.slug ?? project.id;
 								width={image.width}
 								height={image.height}
 								style={image.rounded ? `--image-corner-radius: ${image.cornerRadius ?? 16}px` : undefined}
-								loading="lazy"
+								loading={index === 0 ? 'eager' : 'lazy'}
 							/>
 						</a>
 						{image.caption && <figcaption>{image.caption}</figcaption>}

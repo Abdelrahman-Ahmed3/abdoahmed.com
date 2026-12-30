@@ -19,3 +19,10 @@ export const site = content.site;
 export const education = content.education;
 export const certifications = content.certifications;
 export const skills = content.skills;
+
+export const author = {
+	'@type': 'Person',
+	'@id': new URL('/#person', site.url).href,
+	name: site.name,
+	url: new URL('/', site.url).href,
+};

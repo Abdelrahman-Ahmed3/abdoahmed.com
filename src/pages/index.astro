@@ -5,7 +5,7 @@ import ProfileLinks from '../components/ProfileLinks.astro';
 import ProjectList from '../components/ProjectList.astro';
 import RowLink from '../components/RowLink.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { certifications, education, site, skills, type EducationEntry } from '../data/site';
+import { author, certifications, education, site, skills, type EducationEntry } from '../data/site';
 
 const projects = (await getCollection('projects', ({ data }) => !data.draft && data.featured)).sort(
 	(a, b) => a.data.order - b.data.order,
@@ -15,9 +15,31 @@ const educationPeriod = (entry: EducationEntry) => {
 	const end = entry.current ? (entry.endDate ? `${entry.endDate} (expected)` : 'Present') : entry.endDate;
 	return [entry.startDate, end].filter(Boolean).join('–');
 };
+
+const website = {
+	'@type': 'WebSite',
+	'@id': new URL('/#website', site.url).href,
+	name: site.name,
+	url: author.url,
+};
+const profile = {
+	'@type': 'ProfilePage',
+	url: author.url,
+	isPartOf: { '@id': website['@id'] },
+	mainEntity: {
+		...author,
+		description: site.heroContext.join(' '),
+		image: site.heroImage && new URL(site.heroImage.src, site.url).href,
+		sameAs: site.socialLinks.flatMap(({ href }) => href ? [href] : []),
+		affiliation: education.filter((entry) => entry.current).map((entry) => ({
+			'@type': 'EducationalOrganization',
+			name: entry.institution,
+		})),
+	},
+};
 ---
 
-<BaseLayout>
+<BaseLayout image={site.heroImage} structuredData={{ '@context': 'https://schema.org', '@graph': [website, profile] }}>
 	<section class:list={['hero', 'shell', { 'hero--with-image': Boolean(site.heroImage) }]} aria-labelledby="intro-title">
 		<div class="hero__intro-area" data-reveal>
 			<h1 id="intro-title">{site.name}</h1>

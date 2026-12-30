@@ -9,6 +9,8 @@ interface Props {
 	description?: string;
 	canonicalPath?: string;
 	noindex?: boolean;
+	image?: { src: string; alt: string } | null;
+	structuredData?: Record<string, unknown>;
 }
 
 const {
@@ -16,9 +18,12 @@ const {
 	description = site.description,
 	canonicalPath = Astro.url.pathname,
 	noindex = false,
+	image,
+	structuredData,
 } = Astro.props;
 
 const canonicalUrl = new URL(canonicalPath, site.url);
+const imageUrl = image && new URL(image.src, site.url);
 ---
 
 <!doctype html>
@@ -28,7 +33,7 @@ const canonicalUrl = new URL(canonicalPath, site.url);
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
 		<meta name="description" content={description} />
-		{noindex && <meta name="robots" content="noindex" />}
+		<meta name="robots" content={noindex ? 'noindex' : 'max-image-preview:large'} />
 		<link rel="canonical" href={canonicalUrl} />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta property="og:type" content="website" />
@@ -36,10 +41,21 @@ const canonicalUrl = new URL(canonicalPath, site.url);
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
 		<meta property="og:url" content={canonicalUrl} />
-		<meta name="twitter:card" content="summary" />
+		{image && (
+			<>
+				<meta property="og:image" content={imageUrl} />
+				<meta property="og:image:alt" content={image.alt} />
+				<meta name="twitter:image" content={imageUrl} />
+				<meta name="twitter:image:alt" content={image.alt} />
+			</>
+		)}
+		<meta name="twitter:card" content={image && canonicalPath !== '/' ? 'summary_large_image' : 'summary'} />
 		<meta name="twitter:title" content={title} />
 		<meta name="twitter:description" content={description} />
 		<title>{title}</title>
+		{structuredData && (
+			<script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />
+		)}
 	</head>
 	<body>
 		<a class="skip-link" href="#main-content">Skip to content</a>

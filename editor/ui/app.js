@@ -255,7 +255,7 @@ function newProject() {
 
 function fillProject(project) {
 	currentProjectId = project.id;
-	for (const field of ['fileSlug', 'title', 'slug', 'summary', 'impact', 'date', 'status', 'category', 'order', 'repositoryUrl', 'liveUrl', 'body']) {
+	for (const field of ['fileSlug', 'title', 'pageTitle', 'icon', 'slug', 'summary', 'impact', 'date', 'status', 'category', 'order', 'repositoryUrl', 'liveUrl', 'body']) {
 		setValue(field, field === 'fileSlug' ? project.fileSlug : field === 'body' ? project.body : project.data[field]);
 	}
 	setValue('technologies', project.data.technologies.join('\n'));
@@ -296,6 +296,8 @@ function collectProject() {
 		fileSlug,
 		data: {
 			title: value('title'),
+			...(optional('pageTitle') ? { pageTitle: optional('pageTitle') } : {}),
+			...(optional('icon') ? { icon: optional('icon') } : {}),
 			...(optional('slug') ? { slug: optional('slug') } : {}),
 			summary: value('summary'),
 			...(optional('impact') ? { impact: optional('impact') } : {}),

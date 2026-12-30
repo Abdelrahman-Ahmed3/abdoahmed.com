@@ -18,6 +18,7 @@ function projectFilePath(projectsDirectory, id) {
 function orderedFrontmatter(data) {
 	return {
 		title: data.title,
+		...(data.pageTitle ? { pageTitle: data.pageTitle } : {}),
 		...(data.slug ? { slug: data.slug } : {}),
 		summary: data.summary,
 		...(data.impact ? { impact: data.impact } : {}),
@@ -31,6 +32,7 @@ function orderedFrontmatter(data) {
 		...(data.category ? { category: data.category } : {}),
 		caseStudy: data.caseStudy,
 		order: data.order,
+		...(data.icon ? { icon: data.icon } : {}),
 		draft: data.draft,
 	};
 }
