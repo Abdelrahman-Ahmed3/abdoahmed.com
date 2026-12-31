@@ -19,6 +19,7 @@ interface Props {
 const { project } = Astro.props;
 const { Content } = await render(project);
 const title = `${project.data.pageTitle ?? project.data.title} | ${site.name}`;
+const description = project.data.seoDescription ?? project.data.summary;
 const canonicalPath = `/projects/${project.id}/`;
 const structuredData = {
 	'@context': 'https://schema.org',
@@ -32,7 +33,7 @@ const structuredData = {
 };
 ---
 
-<BaseLayout title={title} description={project.data.summary} canonicalPath={canonicalPath}
+<BaseLayout title={title} description={description} canonicalPath={canonicalPath}
 	image={project.data.images[0]} structuredData={structuredData}>
 	<article class="project-page shell">
 		<header class="project-page__header" data-reveal>

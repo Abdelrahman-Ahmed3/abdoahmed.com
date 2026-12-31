@@ -1,5 +1,7 @@
 ---
 title: German before bed
+pageTitle: German before bed - German A1 Study Tracker
+seoDescription: Track German A1 video lessons, plan your study schedule, record progress offline, and get browser reminders with a TypeScript web app.
 summary: A German A1 study tracker with video lessons, offline progress tracking, and scheduled browser reminders.
 date: 2026-12-14
 status: Live

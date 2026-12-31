@@ -1,5 +1,7 @@
 ---
 title: LinguaBot
+pageTitle: LinguaBot - Language Learning Discord Bot
+seoDescription: Explore LinguaBot, a Python Discord bot for language learning that rewards activities with points, weekly streaks, and leaderboards using Firestore.
 slug: linguabot
 summary: A Discord bot built for the LinguaZad community that rewards language-learning activities with points, weekly streaks, and leaderboards.
 impact: "76% more VIP learner messages in the 11 weeks after rewards launched"

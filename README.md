@@ -82,7 +82,7 @@ Write the longer project description here. Remove optional fields that do not ap
 
 Project images belong in `public/images/projects/`. Add image paths and descriptive alternative text using the optional `images` frontmatter field defined by the content schema.
 
-Use the optional `pageTitle` to describe a project in browser tabs, search results and link previews. The site appends your name automatically. Keep `title` short for the heading and project lists. The summary and first screenshot also serve as the preview description and image.
+Use the optional `pageTitle` to describe a project in browser tabs, search results and link previews. The site appends your name automatically. Keep `title` short for the heading and project lists. Use the optional `seoDescription` for a unique search and social preview description; otherwise the project summary is used. The first screenshot is used for the preview image. Home page SEO is configured through `site.title` and `site.description` in `src/data/site.json`. Google does not use the meta keywords tag for search ranking.
 
 ## Build and deployment
 

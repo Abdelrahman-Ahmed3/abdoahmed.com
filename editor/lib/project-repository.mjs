@@ -19,6 +19,7 @@ function orderedFrontmatter(data) {
 	return {
 		title: data.title,
 		...(data.pageTitle ? { pageTitle: data.pageTitle } : {}),
+		...(data.seoDescription ? { seoDescription: data.seoDescription } : {}),
 		...(data.slug ? { slug: data.slug } : {}),
 		summary: data.summary,
 		...(data.impact ? { impact: data.impact } : {}),
