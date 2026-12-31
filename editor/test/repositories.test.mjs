@@ -22,13 +22,14 @@ test('project CRUD writes readable Markdown and never accepts browser paths', as
 	await assert.rejects(() => repository.read('two/slugs'), (error) => error.code === 'VALIDATION_ERROR');
 
 	const updatedInput = validProject('test-project', {
-		title: 'Updated project', pageTitle: 'A project for learners', icon: 'languages', featured: true,
+		title: 'Updated project', pageTitle: 'A project for learners', seoDescription: 'A distinct search result description.', icon: 'languages', featured: true,
 	});
 	const updated = await repository.update('test-project', updatedInput);
 	assert.equal(updated.data.title, 'Updated project');
 	assert.equal(updated.data.featured, true);
 	const saved = await repository.read('test-project');
 	assert.equal(saved.data.pageTitle, updatedInput.data.pageTitle);
+	assert.equal(saved.data.seoDescription, updatedInput.data.seoDescription);
 	assert.equal(saved.data.icon, updatedInput.data.icon);
 
 	await repository.delete('test-project');

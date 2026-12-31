@@ -1,5 +1,7 @@
 ---
 title: Vidora
+pageTitle: Vidora - Windows Video & Audio Downloader
+seoDescription: Vidora is a Windows video and audio downloader built with Python, yt-dlp and FFmpeg, with timestamp clips and Adobe Premiere Pro export presets.
 summary: A Windows downloader for video and audio with timestamp-based clips, Premiere Pro export presets, and drag-and-drop into an editor.
 date: 2026-08-07
 status: Downloadable

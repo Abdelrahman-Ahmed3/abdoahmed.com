@@ -1,5 +1,7 @@
 ---
 title: Discord Call Bot
+pageTitle: Discord Call Bot - Python Voice Notifications
+seoDescription: A Python Discord bot built with discord.py that notifies members when friends are waiting in a voice channel and moves users into calls automatically.
 summary: A Discord bot that alerts opted-in members after a configurable waiting-room delay and moves participants into target voice channels.
 impact: "5,387 DMs sent · 848 voice-channel moves"
 date: 2025-09-20

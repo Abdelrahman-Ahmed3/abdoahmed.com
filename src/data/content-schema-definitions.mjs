@@ -85,6 +85,7 @@ export function createContentSchemas(z) {
 	const projectShape = {
 		title: z.string().trim().min(1),
 		pageTitle: optionalText,
+		seoDescription: optionalText,
 		slug: slugSchema.optional(),
 		summary: z.string().trim().min(1),
 		impact: optionalText,

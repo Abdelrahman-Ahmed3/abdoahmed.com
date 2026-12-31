@@ -1,5 +1,7 @@
 ---
 title: abdoahmed.com
+pageTitle: abdoahmed.com - Astro Portfolio
+seoDescription: See how Abdelrahman Ahmed built a static Astro portfolio with TypeScript, Markdown content collections, and a Node.js local editor.
 summary: A static Astro portfolio with validated content and a local editor for projects, profile details, education, and certifications.
 date: 2026-09-01
 status: Live
