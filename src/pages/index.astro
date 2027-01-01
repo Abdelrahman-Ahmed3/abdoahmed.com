@@ -5,6 +5,7 @@ import ProfileLinks from '../components/ProfileLinks.astro';
 import ProjectList from '../components/ProjectList.astro';
 import RowLink from '../components/RowLink.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { imageSources } from '../data/home-images';
 import { author, certifications, education, site, skills, type EducationEntry } from '../data/site';
 
 const projects = (await getCollection('projects', ({ data }) => !data.draft && data.featured)).sort(
@@ -55,6 +56,8 @@ const profile = {
 				>
 					<img
 						src={site.heroImage.src}
+						srcset={imageSources(site.heroImage)}
+						sizes="(max-width: 44rem) min(20vw, 4.75rem), min(23vw, 16.125rem)"
 						alt={site.heroImage.alt}
 						width={site.heroImage.width}
 						height={site.heroImage.height}
@@ -93,11 +96,14 @@ const profile = {
 								<img
 									class:list={['editorial-row__meta', 'education-logo', { 'image--rounded': entry.logo.rounded }]}
 									src={entry.logo.src}
+									srcset={imageSources(entry.logo)}
+									sizes="(max-width: 34rem) min(72vw, 17rem), (max-width: 44rem) 39vw, min(29vw, 22rem)"
 									alt={entry.logo.alt}
 									width={entry.logo.width}
 									height={entry.logo.height}
 									style={entry.logo.rounded ? `--image-corner-radius: ${entry.logo.cornerRadius ?? 16}px` : undefined}
-									loading="lazy"
+									loading={index === 0 ? 'eager' : 'lazy'}
+									fetchpriority={index === 0 ? 'high' : undefined}
 									decoding="async"
 								/>
 							)}
@@ -150,6 +156,8 @@ const profile = {
 								<img
 									class="certification-logo"
 									src={entry.logo.src}
+									srcset={imageSources(entry.logo)}
+									sizes="(min-width: 58rem) 11rem, (max-width: 44rem) clamp(5.5rem, 29vw, 8rem), 8rem"
 									alt={entry.logo.alt}
 									width={entry.logo.width}
 									height={entry.logo.height}
