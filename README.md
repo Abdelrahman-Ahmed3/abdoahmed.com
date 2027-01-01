@@ -1,6 +1,6 @@
 # abdoahmed.com
 
-The source for Abdelrahman Ahmed's personal software portfolio. The site is statically generated and keeps content separate from presentation so routine updates do not require editing page components.
+The source for [Abdelrahman Ahmed](https://abdoahmed.com/)'s personal software portfolio. The site is statically generated and keeps content separate from presentation so routine updates do not require editing page components.
 
 ## Stack
 
